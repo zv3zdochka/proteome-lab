@@ -101,6 +101,9 @@ class Harness:
         except TimeoutError:
             self.state["active_seconds"] += time.monotonic() - start
             self.stop("EXTERNAL_TIMEOUT", actor, name)
+        except ValueError:
+            self.state["active_seconds"] += time.monotonic() - start
+            self.stop("INVALID_ARGUMENTS", actor, name)
         except Exception:
             self.state["active_seconds"] += time.monotonic() - start
             # Не записываем сырой exception: он может содержать URL с секретом/PII.

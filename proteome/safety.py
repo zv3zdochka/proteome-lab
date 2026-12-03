@@ -64,7 +64,7 @@ def check_citations(text, chunks):
 def check_prose_values(text):
     # Числа и коды в свободной прозе запрещены: UI вставляет точные поля MCP.
     prose = re.sub(r"\[[A-Za-z0-9_.:-]+\]", "", text)
-    if re.search(r"\d|\b(?:IEA|IDA|IMP|IPI|ISS|TAS|NAS|EXP|GO):?\b", prose):
+    if re.search(r"\d|\b(?:IEA|IDA|IMP|IPI|ISS|TAS|NAS|EXP):?\b", prose):
         raise SafetyError("VALUE_PROVENANCE_FAILED")
 
 

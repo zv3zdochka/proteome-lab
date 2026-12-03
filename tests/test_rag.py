@@ -15,6 +15,17 @@ def test_chunking_versions_and_snapshot_paths(tmp_path):
     assert hits[0]["excluded_reason"] == "Устаревшая редакция"
 
 
+def test_chunking_keeps_annotation_rows_intact():
+    from proteome.rag import split_text
+    class Tokenizer:
+        def encode(self, text, **kwargs): return text.split()
+        def decode(self, tokens, **kwargs): return " ".join(tokens)
+    rows = [f"GO:{i:07d} " + "term " * 24 + f"evidence-{i}" for i in range(25)]
+    parts = split_text("\n".join(rows), Tokenizer(), size=100, overlap=20)
+    for row in rows:
+        assert any(row.strip() in p for p in parts)
+
+
 def test_draft_rejects_numbers_and_fake_citations():
     from proteome.safety import check_draft, SafetyError
     chunks = [{"chunk_id": "u-current", "status": "current"}]
@@ -23,3 +34,4 @@ def test_draft_rejects_numbers_and_fake_citations():
     with pytest.raises(SafetyError, match="CITATION"):
         check_draft({"claims": [{"text": "Функция белка", "citations": ["fake"]}]}, chunks)
     assert "[u-current]" in check_draft({"claims": [{"text": "Функция белка", "citations": ["u-current"]}]}, chunks)
+    assert check_draft({"claims": [{"text": "GO-аннотации показываются с источником.", "citations": ["u-current"]}]}, chunks)

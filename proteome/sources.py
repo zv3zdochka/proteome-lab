@@ -93,5 +93,5 @@ def snapshot_sections(s):
     common = {"version": str(s["source_version"]), "snapshot_id": s["snapshot_id"], "accession": s["accession"], "gene": s["gene"], "retrieved_at": s["retrieved_at"], "status": "current"}
     return [
         {**common, "section": s["gene"] + " функция", "source_name": "UniProt", "source_url": s["source_url"], "text": f'{s["gene"]}. {s["name"]}. Функция белка человека / human protein function: {s["function"]}'},
-        {**common, "section": s["gene"] + " Gene Ontology", "source_name": "QuickGO", "source_url": s["go_source_url"], "text": f'{s["gene"]}: Gene Ontology, молекулярная функция, биологические процессы, клеточная локализация. ' + "\n".join(f'{r["goId"]}: {r["goName"]}; aspect={r["goAspect"]}; evidence={r["goEvidence"]}; qualifier={r["qualifier"]}' for r in s["annotations"])}
+        {**common, "version": "snapshot-" + s["snapshot_id"], "section": s["gene"] + " Gene Ontology", "source_name": "QuickGO", "source_url": s["go_source_url"], "text": f'{s["gene"]}: Gene Ontology, молекулярная функция, биологические процессы, клеточная локализация.\n' + "\n".join(f'{r["goId"]}: {r["goName"]}; aspect={r["goAspect"]}; evidence={r["goEvidence"]}; qualifier={r["qualifier"]}' for r in s["annotations"])}
     ]

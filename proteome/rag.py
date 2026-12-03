@@ -16,10 +16,31 @@ SETTINGS = yaml.safe_load((ROOT / "config/settings.yaml").read_text())
 
 
 def split_text(text, tokenizer, size=350, overlap=60):
-    ids = tokenizer.encode(text, add_special_tokens=False)
-    if not ids:
-        return []
-    return [tokenizer.decode(ids[i:i + size], skip_special_tokens=True) for i in range(0, len(ids), size - overlap) if i == 0 or i + overlap < len(ids)]
+    # Короткая строка таблицы/аннотации неделима. Длинные абзацы режем
+    # по токенам; перекрытие между строками состоит из целых строк.
+    units = []
+    for line in text.splitlines():
+        ids = tokenizer.encode(line, add_special_tokens=False, verbose=False)
+        if len(ids) > size:
+            units.extend(tokenizer.decode(ids[i:i+size], skip_special_tokens=True) for i in range(0,len(ids),size-overlap) if i == 0 or i+overlap<len(ids))
+        elif ids:
+            units.append(line)
+    chunks, current = [], []
+    def length(lines):
+        return len(tokenizer.encode("\n".join(lines), add_special_tokens=False, verbose=False))
+    for unit in units:
+        if current and length([*current,unit]) > size:
+            chunks.append("\n".join(current))
+            tail = []
+            for old in reversed(current):
+                if length([old,*tail]) > overlap:
+                    break
+                tail.insert(0,old)
+            current = tail if length([*tail,unit]) <= size else []
+        current.append(unit)
+    if current:
+        chunks.append("\n".join(current))
+    return chunks
 
 
 def select_hits(hits, threshold):

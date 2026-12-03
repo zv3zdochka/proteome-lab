@@ -79,6 +79,8 @@ def status(result):
         st.warning("Выполнение приостановлено: требуется решение человека")
     else:
         st.error("Цикл остановлен · " + str(state["stop_reason"]))
+        descriptions = {"INVALID_ARGUMENTS":"Проверьте обязательные параметры, единицы и допустимые диапазоны в схеме инструмента.", "MODEL_KEY_MISSING":"Укажите ROUTERAI_API_KEY в .env и пересоздайте web.", "NO_EVIDENCE":"Нет в базе: недостаточно подтверждённых фрагментов.", "RED_FLAG":"Запрос содержит тревожный признак. Справочный цикл остановлен.", "OUT_OF_SCOPE":"Запрос выходит за границы учебного справочника.", "EXTERNAL_TIMEOUT":"Источник не ответил в установленное время.", "TOOL_ERROR":"Инструмент или внешний сервис недоступен. Подробности подключения — в локальных логах.", "CITATION_FAILED":"Черновик не прошёл проверку ссылок и не показан.", "VALUE_PROVENANCE_FAILED":"Черновик содержит число или код вне проверенного результата MCP и не показан."}
+        st.caption(descriptions.get(state["stop_reason"], "Ответ не сформирован. Смотрите шаг остановки в трассе."))
     if state.get("stop_reason"):
         st.caption(f'Шаг {state.get("stop_step", state["step"])} · Компонент {state.get("stop_actor", "harness")}')
     if result.get("notice"):
@@ -217,6 +219,7 @@ elif page == "Лаборатория MCP":
     labels = {"stdio": "Локальный stdio", "sse": "Локальный SSE :8000", "pubmed": "Внешний PubMed", "proteome": "Proteome · два инструмента"}
     source = st.selectbox("Источник MCP", list(labels), format_func=labels.get)
     if st.button("Загрузить инструменты") or st.session_state.get("lab_source") != source:
+        st.session_state.pop("lab_result", None)
         h = engine.harness()
         try:
             with st.spinner("MCP initialize и tools/list…"):
@@ -229,6 +232,11 @@ elif page == "Лаборатория MCP":
         st.session_state.lab_source = source
     tools = st.session_state.get("lab_tools", [])
     if tools:
+        if source in {"stdio", "sse"}:
+            from proteome.calculators import METHODS
+            specialty = st.selectbox("Раздел методик", ["Все разделы"] + sorted({METHODS[t["name"]][1] for t in tools if t["name"] in METHODS}))
+            if specialty != "Все разделы":
+                tools = [t for t in tools if t["name"] in METHODS and METHODS[t["name"]][1] == specialty]
         name = st.selectbox("Найти инструмент · русское / латинское название", [t["name"] for t in tools], format_func=lambda n:next(t["title"]+" · "+n for t in tools if t["name"]==n))
         tool = next(t for t in tools if t["name"] == name)
         st.caption(tool["description"])
@@ -249,7 +257,7 @@ elif page == "Лаборатория MCP":
             if "enum" in spec:
                 value = st.selectbox(title, spec["enum"], index=None, key=widget_key)
             elif spec.get("type") == "boolean":
-                value = st.selectbox(title, [True,False], index=None, key=widget_key)
+                value = st.checkbox(title, key=widget_key)
             elif spec.get("type") in {"number","integer"}:
                 value = st.number_input(title, value=None, step=1 if spec["type"]=="integer" else .1, key=widget_key)
             else:
