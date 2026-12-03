@@ -1,0 +1,34 @@
+services:
+  web:
+    build: .
+    image: proteome-lab:local
+    environment:
+      ROUTERAI_API_KEY: ${ROUTERAI_API_KEY:-}
+      ROUTERAI_BASE_URL: ${ROUTERAI_BASE_URL:-https://routerai.ru/api/v1}
+      ROUTERAI_MODEL: ${ROUTERAI_MODEL:-deepseek/deepseek-v4-flash}
+      PUBMED_MCP_URL: ${PUBMED_MCP_URL:-https://pubmed.caseyjhand.com/mcp}
+      QDRANT_URL: http://qdrant:6333
+      CLINICAL_SSE_URL: http://clinical-mcp-sse:8000/sse
+    ports: ["127.0.0.1:8501:8501"]
+    volumes: ["app-data:/data"]
+    depends_on:
+      qdrant:
+        condition: service_started
+      clinical-mcp-sse:
+        condition: service_healthy
+  clinical-mcp-sse:
+    image: proteome-lab:local
+    pull_policy: never
+    command: ["python", "-m", "proteome.clinical_server", "sse", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  qdrant:
+    image: qdrant/qdrant:v1.17.0
+    volumes: ["qdrant-data:/qdrant/storage"]
+volumes:
+  app-data:
+  qdrant-data:

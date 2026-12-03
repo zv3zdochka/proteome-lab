@@ -1,0 +1,6 @@
+embedding_model: intfloat/multilingual-e5-small
+embedding_revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+chunk_tokens: 350
+overlap_tokens: 60
+top_k: 5
+threshold: 0.80

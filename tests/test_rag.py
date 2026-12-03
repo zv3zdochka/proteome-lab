@@ -1,0 +1,25 @@
+import pytest
+
+
+def test_chunking_versions_and_snapshot_paths(tmp_path):
+    from proteome.rag import split_text, select_hits
+    class Tokenizer:
+        def encode(self, text, **kwargs): return text.split()
+        def decode(self, tokens, **kwargs): return " ".join(tokens)
+    text = " ".join("word" for _ in range(800))
+    parts = split_text(text, Tokenizer())
+    assert len(parts) == 3 and all(len(p.split()) <= 350 for p in parts)
+    hits = [{"chunk_id": "old", "status": "deprecated", "score": .99}, {"chunk_id": "new", "status": "current", "score": .9}]
+    accepted = select_hits(hits, .8)
+    assert [c["chunk_id"] for c in accepted] == ["new"]
+    assert hits[0]["excluded_reason"] == "Устаревшая редакция"
+
+
+def test_draft_rejects_numbers_and_fake_citations():
+    from proteome.safety import check_draft, SafetyError
+    chunks = [{"chunk_id": "u-current", "status": "current"}]
+    with pytest.raises(SafetyError, match="VALUE_PROVENANCE"):
+        check_draft({"claims": [{"text": "Есть 42 аннотации", "citations": ["u-current"]}]}, chunks)
+    with pytest.raises(SafetyError, match="CITATION"):
+        check_draft({"claims": [{"text": "Функция белка", "citations": ["fake"]}]}, chunks)
+    assert "[u-current]" in check_draft({"claims": [{"text": "Функция белка", "citations": ["u-current"]}]}, chunks)
