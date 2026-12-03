@@ -20,8 +20,13 @@ class RouterAI:
         key = os.getenv("ROUTERAI_API_KEY", "")
         if not key:
             raise SafetyError("MODEL_KEY_MISSING")
+        messages=[{"role":"system","content":PROMPTS[role]}]
+        if role=="answer" and payload.get("repair"):
+            messages.append({"role":"system","content":payload["repair"]+" Даже символы других белков с цифрами запрещены. Замени их словами вроде «другие киназы». Напиши короткий новый ответ, не копируй прежний."})
+            payload={k:v for k,v in payload.items() if k not in {"repair","previous_draft"}}
+        messages.append({"role":"user","content":json.dumps(clean(payload),ensure_ascii=False)})
         async with AsyncOpenAI(api_key=key, base_url=os.getenv("ROUTERAI_BASE_URL", "https://routerai.ru/api/v1"), max_retries=0, timeout=30, http_client=httpx.AsyncClient(verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT))) as client:
-            response = await client.chat.completions.create(model=os.getenv("ROUTERAI_MODEL", "deepseek/deepseek-v4-flash"), temperature=0, max_tokens=1700, extra_body={"provider": {"order": ["yandex"]}}, response_format={"type": "json_object"}, messages=[{"role": "system", "content": PROMPTS[role]}, {"role": "user", "content": json.dumps(clean(payload), ensure_ascii=False)}])
+            response = await client.chat.completions.create(model=os.getenv("ROUTERAI_MODEL", "deepseek/deepseek-v4-flash"), temperature=0, max_tokens=1700, extra_body={"provider": {"order": ["yandex"]}}, response_format={"type": "json_object"}, messages=messages)
             text = response.choices[0].message.content
             if not text:
                 raise SafetyError("MODEL_FORMAT_ERROR")

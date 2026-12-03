@@ -48,3 +48,15 @@ def test_guard_and_citations():
     with pytest.raises(SafetyError):
         check_citations("Ответ [old]", [{"chunk_id": "old", "status": "deprecated"}])
     assert check_citations("Ответ [ok]", [{"chunk_id": "ok", "status": "current"}])
+
+
+@pytest.mark.asyncio
+async def test_large_results_do_not_overflow_persisted_state(tmp_path):
+    from proteome.harness import Harness
+    h=Harness(tmp_path,policy={"read":"allow"})
+    h.register("read",{"type":"object","properties":{"id":{"type":"integer"}},"required":["id"],"additionalProperties":False},lambda a:{"text":"x"*260000})
+    for i in range(2):
+        result=await h.call("read",{"id":i})
+        assert len(result["text"])==260000
+    assert h.state["status"]=="RUNNING"
+    assert len(h.trace_path.with_suffix(".state.json").read_text())<5000

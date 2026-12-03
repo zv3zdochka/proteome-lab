@@ -35,3 +35,12 @@ def test_draft_rejects_numbers_and_fake_citations():
         check_draft({"claims": [{"text": "Функция белка", "citations": ["fake"]}]}, chunks)
     assert "[u-current]" in check_draft({"claims": [{"text": "Функция белка", "citations": ["u-current"]}]}, chunks)
     assert check_draft({"claims": [{"text": "GO-аннотации показываются с источником.", "citations": ["u-current"]}]}, chunks)
+
+
+def test_new_snapshot_supersedes_old_sections():
+    from proteome.rag import resolve_active_sections
+    docs=[{"sections":[{"accession":"P00441","snapshot_id":"old","retrieved_at":"2026-01-01","status":"current"},{"accession":"P00441","snapshot_id":"new","retrieved_at":"2026-02-01","status":"current"}]}]
+    result=resolve_active_sections(docs)
+    assert result[0]["sections"][0]["status"]=="deprecated"
+    assert result[0]["sections"][0]["superseded_by_snapshot"]=="new"
+    assert result[0]["sections"][1]["status"]=="current"

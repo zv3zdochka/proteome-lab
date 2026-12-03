@@ -30,7 +30,7 @@ class History:
             return [{**dict(r), "result": json.loads(r["result"])} for r in db.execute("SELECT * FROM turns WHERE chat_id=? ORDER BY id", (cid,))]
     def save_turn(self, cid, question, result, turn_id=None):
         question = clean(question, block_pii=False)
-        result = clean(result)
+        result = clean(result,max_chars=4_000_000)
         with self.connect() as db:
             if turn_id:
                 db.execute("UPDATE turns SET result=? WHERE id=? AND chat_id=?", (json.dumps(result, ensure_ascii=False), turn_id, cid))

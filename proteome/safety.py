@@ -8,14 +8,14 @@ class SafetyError(ValueError):
     pass
 
 
-PII = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?<!\w)(?:\+7|8)[ ()-]*\d{3}[ ()-]*\d{3}[ ()-]*\d{2}[ ()-]*\d{2}(?!\w)|\b(?:паспорт|снилс|фио|дата рождения)\s*[:=]", re.I)
+PII = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?<!\w)(?:\+7|8)[ ()-]*\d{3}[ ()-]*\d{3}[ ()-]*\d{2}[ ()-]*\d{2}(?!\w)|\b(?:паспорт|снилс|фио|дата рождения)\s*[:=]", re.I)
 SECRET = re.compile(r"(?i)(?:bearer\s+\S+|(?:sk-|hf_)[A-Za-z0-9_-]{12,})")
 
 
-def clean(value, block_pii=True):
+def clean(value, block_pii=True, max_chars=500_000):
     """Обязательный хук: вызывается до долговременной записи и модели."""
     raw = json.dumps(value, ensure_ascii=False)
-    if len(raw) > 500_000:
+    if len(raw) > max_chars:
         raise SafetyError("TEXT_TOO_LARGE")
     if block_pii and PII.search(raw):
         raise SafetyError("PII_BLOCKED")
@@ -64,7 +64,7 @@ def check_citations(text, chunks):
 def check_prose_values(text):
     # Числа и коды в свободной прозе запрещены: UI вставляет точные поля MCP.
     prose = re.sub(r"\[[A-Za-z0-9_.:-]+\]", "", text)
-    if re.search(r"\d|\b(?:IEA|IDA|IMP|IPI|ISS|TAS|NAS|EXP):?\b", prose):
+    if re.search(r"\d|[|\t]|\b(?:EXP|IDA|IPI|IMP|IGI|IEP|HTP|HDA|HMP|HGI|HEP|IBA|IBD|IKR|IRD|ISS|ISO|ISA|ISM|IGC|RCA|TAS|NAS|IC|ND|IEA)\b", prose) or re.search(r"(?i)\b(?:один|одна|одно|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|двадцать|тридцать|сорок|пятьдесят|сто|тысяч\w*|one|two|three|four|five|six|seven|eight|nine|ten)\b", prose):
         raise SafetyError("VALUE_PROVENANCE_FAILED")
 
 

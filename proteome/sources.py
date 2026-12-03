@@ -42,7 +42,10 @@ def get_json(url, params=None):
 def uniprot(query):
     if not re.fullmatch(r"[A-Za-z0-9 _-]{1,80}", query):
         raise ValueError("Некорректный запрос UniProt")
-    data = get_json("https://rest.uniprot.org/uniprotkb/search", {"query": f'organism_id:9606 AND reviewed:true AND (gene_exact:"{query}" OR protein_name:"{query}")', "size": 5})
+    target = f'gene_exact:"{query}" OR protein_name:"{query}"'
+    if re.fullmatch(r"[A-Z0-9]{6,10}", query) and any(c.isdigit() for c in query):
+        target += f' OR accession:"{query}"'
+    data = get_json("https://rest.uniprot.org/uniprotkb/search", {"query": f'organism_id:9606 AND reviewed:true AND ({target})', "size": 5})
     return data.get("results", [])
 
 

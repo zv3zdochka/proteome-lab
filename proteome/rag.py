@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import uuid
+import time
 from pathlib import Path
 from threading import RLock
 
@@ -13,6 +14,23 @@ from proteome.sources import snapshot_sections
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = yaml.safe_load((ROOT / "config/settings.yaml").read_text())
+
+
+def resolve_active_sections(docs):
+    latest = {}
+    for doc in docs:
+        for section in doc["sections"]:
+            if section.get("accession") and section.get("snapshot_id"):
+                candidate = (section.get("retrieved_at", ""), section["snapshot_id"])
+                key = section["accession"]
+                latest[key] = max(latest.get(key, ("", "")), candidate)
+    for doc in docs:
+        for section in doc["sections"]:
+            if section.get("accession") in latest and section.get("snapshot_id"):
+                active = latest[section["accession"]][1]
+                if section["snapshot_id"] != active:
+                    section.update(status="deprecated", superseded_by_snapshot=active)
+    return docs
 
 
 def split_text(text, tokenizer, size=350, overlap=60):
@@ -73,7 +91,7 @@ class RAG:
         docs = [json.loads(p.read_text()) for p in sorted((ROOT / "data/documents").glob("*.json"))]
         for path in sorted((self.data_dir / "admitted").glob("*.json")):
             docs.append(json.loads(path.read_text()))
-        return clean(docs)
+        return resolve_active_sections([clean(d) for d in docs])
 
     def chunks(self):
         chunks = []
@@ -91,7 +109,7 @@ class RAG:
     def manifest(self):
         return {"settings": SETTINGS, "documents_hash": hashlib.sha256(json.dumps(self.documents(), sort_keys=True).encode()).hexdigest(), "collection": self.collection}
 
-    def build_index(self, force=False):
+    def build_index(self, force=False, deadline=None):
         with self.lock:
             manifest = self.manifest()
             manifest_path = self.data_dir / "index-manifest.json"
@@ -100,6 +118,8 @@ class RAG:
                 return {"status": "ready", "reused": True, "collection": self.collection}
             chunks = self.chunks()
             vectors = self.encoder.encode(["passage: " + c["text"] for c in chunks], normalize_embeddings=True, show_progress_bar=False)
+            if deadline and time.monotonic() >= deadline:
+                raise TimeoutError("Index deadline")
             if not exists:
                 self.client.create_collection(self.collection, vectors_config=models.VectorParams(size=len(vectors[0]), distance=models.Distance.COSINE))
             points = [models.PointStruct(id=str(uuid.uuid5(uuid.NAMESPACE_URL, c["chunk_id"])), vector=v.tolist(), payload=c) for c, v in zip(chunks, vectors, strict=True)]
@@ -122,9 +142,11 @@ class RAG:
             hits = clean([{**p.payload, "score": p.score} for p in response.points])
             return {"query": query, "top_k": top_k, "threshold": threshold, "candidates": hits, "accepted": select_hits(hits, threshold)}
 
-    def admit(self, snapshot):
+    def admit(self, snapshot, deadline=None):
         from proteome.sources import write_snapshot
         snapshot = clean(snapshot)
+        if deadline and time.monotonic() >= deadline:
+            raise TimeoutError("Admission deadline")
         write_snapshot(self.data_dir / "snapshots", snapshot)
         target = self.data_dir / "admitted"
         target.mkdir(exist_ok=True)
@@ -132,4 +154,4 @@ class RAG:
         path = target / (snapshot["snapshot_id"] + ".json")
         if not path.exists():
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=2))
-        return self.build_index()
+        return self.build_index(deadline=deadline)

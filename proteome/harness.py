@@ -4,6 +4,7 @@ import inspect
 import json
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -27,6 +28,8 @@ class Harness:
         self.registry = {}
         self.trace_path = self.data_dir / "traces" / (self.state["run_id"] + ".jsonl")
         self.trace_path.parent.mkdir(exist_ok=True)
+        self.artifacts = self.trace_path.with_suffix(".artifacts")
+        self.artifacts.mkdir(exist_ok=True)
 
     def register(self, name, schema, function, actor="harness", kind="internal"):
         self.registry[name] = (strict_schema(schema), function, actor, kind)
@@ -34,14 +37,14 @@ class Harness:
     def save(self):
         target = self.trace_path.with_suffix(".state.json")
         temp = target.with_suffix(".tmp")
-        temp.write_text(json.dumps(clean(self.state), ensure_ascii=False), encoding="utf-8")
+        temp.write_text(json.dumps(clean(self.state, max_chars=1_100_000), ensure_ascii=False), encoding="utf-8")
         temp.replace(target)
 
     def record(self, name, args, result, actor, permission, duration=0):
         self.state["step"] += 1
         row = {"run_id": self.state["run_id"], "step": self.state["step"], "timestamp": time.time(), "actor": actor, "tool": name, "arguments": args, "result": result, "permission": permission, "duration": round(duration, 3), "stop_reason": self.state["stop_reason"]}
         with self.trace_path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(clean(row, block_pii=False), ensure_ascii=False) + "\n")
+            f.write(json.dumps(clean(row, block_pii=False, max_chars=1_100_000), ensure_ascii=False) + "\n")
         self.save()
 
     def stop(self, reason, actor="harness", name="stop", args=None):
@@ -71,7 +74,12 @@ class Harness:
             self.stop("INVALID_ARGUMENTS", actor, name)
         key = hashlib.sha256(json.dumps([name, safe_args], sort_keys=True).encode()).hexdigest()
         if key in self.state["cache"]:
-            return self.state["cache"][key]
+            cached = self.state["cache"][key]
+            if isinstance(cached,dict) and set(cached)=={"artifact"}:
+                if not __import__("re").fullmatch(r"[a-f0-9]{64}\.json",cached["artifact"]):
+                    self.stop("INVALID_STATE")
+                return clean(json.loads((self.artifacts / cached["artifact"]).read_text()))
+            return cached  # совместимость с трассами до выделения артефактов
         if self.state["step"] >= 24 or self.state["active_seconds"] >= 120 or (kind == "tool" and self.state["tools"] >= 10) or (kind == "llm" and self.state["llm"] >= 8):
             self.stop("STEP_LIMIT", actor, name)
         permission = self.policy.get(name, "deny")
@@ -93,7 +101,11 @@ class Harness:
                 if inspect.iscoroutinefunction(fn):
                     result = await fn(safe_args)
                 else:
-                    result = await asyncio.to_thread(fn, safe_args)
+                    executor = ThreadPoolExecutor(max_workers=1)
+                    try:
+                        result = await asyncio.get_running_loop().run_in_executor(executor, fn, safe_args)
+                    finally:
+                        executor.shutdown(wait=False, cancel_futures=True)
             result = clean(result)
         except SafetyError as e:
             self.state["active_seconds"] += time.monotonic() - start
@@ -112,8 +124,11 @@ class Harness:
         self.state["active_seconds"] += duration
         if self.state["active_seconds"] > 120:
             self.stop("STEP_LIMIT", actor, name)
-        self.state["cache"][key] = result
-        self.record(name, safe_args, result, actor, permission, duration)
+        artifact = key + ".json"
+        (self.artifacts / artifact).write_text(json.dumps(result,ensure_ascii=False),encoding="utf-8")
+        self.state["cache"][key] = {"artifact":artifact}
+        trace_result = {"artifact":artifact,"status":"stored"} if len(json.dumps(result))>100_000 else result
+        self.record(name, safe_args, trace_result, actor, permission, duration)
         return result
 
     def complete(self):

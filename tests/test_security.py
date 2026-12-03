@@ -49,3 +49,10 @@ def test_symlink_outside_skill_is_rejected(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "ROOT", base)
     with pytest.raises(ValueError):
         mod.SkillCatalog().run_script("inspect-go-evidence", "validate_annotations.py", {})
+
+
+@pytest.mark.parametrize("text", ["Доказательство HDA", "Код IGI", "Есть двадцать аннотаций", "Код | Термин\nGO | связь"])
+def test_codes_counts_and_table_cannot_enter_prose(text):
+    from proteome.safety import check_draft, SafetyError
+    with pytest.raises(SafetyError, match="VALUE_PROVENANCE"):
+        check_draft({"claims":[{"text":text,"citations":["source"]}]},[{"chunk_id":"source","status":"current"}])

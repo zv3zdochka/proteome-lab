@@ -11,6 +11,7 @@ import streamlit as st
 
 from proteome.engine import Engine
 from proteome.harness import Halt
+from proteome.mcp_client import MCPRouter
 from proteome.rag import RAG, SETTINGS
 from proteome.safety import clean
 from proteome.storage import History
@@ -64,7 +65,9 @@ if page in {"Чат", "База знаний"}:
             resources.clear()
             st.rerun()
 
-engine = Engine(DATA, rag)
+if "mcp_router" not in st.session_state:
+    st.session_state.mcp_router = MCPRouter()
+engine = Engine(DATA, rag, router=st.session_state.mcp_router)
 
 
 def run(coro):
@@ -278,12 +281,30 @@ elif page == "Лаборатория MCP":
                 with st.spinner("Вызов инструмента…"):
                     call = run(execute())
                 h.complete()
-                st.session_state.lab_result = {"call":call,"state":h.state}
+                st.session_state.lab_result = {"call":call,"state":h.state,"action":{"source":source,"name":name,"args":args}}
             except Halt:
-                st.session_state.lab_result = {"state":h.state}
+                st.session_state.lab_result = {"state":h.state,"action":{"source":source,"name":name,"args":clean(args,block_pii=False)}}
         if "lab_result" in st.session_state:
             result = st.session_state.lab_result
             status(result)
+            if result["state"]["status"]=="WAITING_HUMAN":
+                h=engine.harness(result["state"])
+                decision=confirmation(h,"lab-"+h.state["run_id"])
+                if decision is not None:
+                    updated={"state":h.state,"action":result["action"]}
+                    if decision:
+                        action=result["action"]
+                        async def resume():
+                            await engine.register_tools(h,action["source"])
+                            return await h.call(action["source"]+"."+action["name"],action["args"])
+                        try:
+                            with st.spinner("Выполняю разрешённый вызов…"):
+                                updated["call"]=run(resume())
+                            h.complete()
+                        except Halt:
+                            pass
+                    st.session_state.lab_result=updated
+                    st.rerun()
             if result.get("call"):
                 tool_result(result["call"])
             with st.expander("Трасса лаборатории"):

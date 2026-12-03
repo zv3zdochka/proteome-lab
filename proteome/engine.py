@@ -4,6 +4,7 @@ import json
 import os
 import re
 from pathlib import Path
+import time
 
 from proteome.harness import Harness, Halt
 from proteome.mcp_client import MCPRouter
@@ -32,7 +33,7 @@ class Engine:
 
     def snapshots(self):
         paths = list((ROOT / "data/snapshots").glob("*.json")) + list((self.data_dir / "snapshots").glob("*.json"))
-        return clean([json.loads(p.read_text()) for p in paths])
+        return sorted([clean(json.loads(p.read_text())) for p in paths], key=lambda s:(s["retrieved_at"],s["snapshot_id"]))
 
     def harness(self, state=None):
         h = Harness(self.data_dir, state=state)
@@ -44,17 +45,22 @@ class Engine:
             async def decode_invoke(a, invoke=invoke):
                 return await invoke({"payload": json.loads(a["payload"])})
             h.register("llm." + role, schema({"payload": STR}), decode_invoke, actor=role + "_agent", kind="llm")
-        h.register("rag.search", schema({"query": STR, "top_k": {"type": "integer", "minimum": 1, "maximum": 15}, "threshold": {"type": "number", "minimum": 0, "maximum": 1}, "accession": {"type": ["string", "null"]}}), lambda a: self.rag.search(**a), actor="retriever")
-        h.register("rag.build_index", schema(), lambda a: self.rag.build_index(force=True))
+        h.register("rag.search", schema({"query": STR, "top_k": {"type": "integer", "minimum": 1, "maximum": 15}, "threshold": {"type": "number", "minimum": 0, "maximum": 1}, "accession": {"type": ["string", "null"]}, "source": {"type":["string","null"]}, "phase": STR}), lambda a: self.rag.search(**{k:v for k,v in a.items() if k!="phase"}), actor="retriever")
+        h.register("rag.build_index", schema(), lambda a: self.rag.build_index(force=True, deadline=time.monotonic()+max(.01,120-h.state["active_seconds"])))
         h.register("source.uniprot", schema({"query": STR}), lambda a: uniprot(**a), actor="uniprot_agent", kind="tool")
         h.register("source.quickgo", schema({"accession": STR}), lambda a: quickgo(**a), actor="go_agent", kind="tool")
-        h.register("source.admit", schema({"snapshot": STR}), lambda a: self.rag.admit(json.loads(a["snapshot"])), actor="ingestion")
+        h.register("source.admit", schema({"snapshot": STR}), lambda a: self.rag.admit(json.loads(a["snapshot"]), deadline=time.monotonic()+max(.01,120-h.state["active_seconds"])), actor="ingestion")
         h.register("skills.scan", schema(), lambda a: self.skills.scan())
         h.register("skills.catalog", schema(), lambda a: self.skills.catalog())
         h.register("skills.read_skill", schema({"name": STR}), lambda a: self.skills.read_skill(**a))
         h.register("skills.run_script", schema({"name": STR, "script": STR, "payload": STR}), lambda a: self.skills.run_script(a["name"], a["script"], json.loads(a["payload"])))
         h.register("mcp.discover", schema({"source": {"enum": ["proteome", "stdio", "sse", "pubmed"]}}), self.discover)
-        h.register("answer.validate", schema({"draft": STR, "evidence": STR}), lambda a: {"answer": check_draft(json.loads(a["draft"]), json.loads(a["evidence"]))}, actor="answer_guard")
+        def validate(a):
+            try:
+                return {"valid": True, "answer": check_draft(json.loads(a["draft"]), json.loads(a["evidence"]))}
+            except SafetyError as error:
+                return {"valid": False, "reason": str(error)}
+        h.register("answer.validate", schema({"draft": STR, "evidence": STR}), validate, actor="answer_guard")
         return h
 
     async def discover(self, args):
@@ -83,10 +89,20 @@ class Engine:
                 h.stop("MODEL_FORMAT_ERROR", "coordinator_agent")
             snapshots = self.snapshots()
             gene = plan["gene"].upper().strip()
+            explicit = set(re.findall(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*\b", question)) - {"GO","MCP","DNA","RNA","JSON","RAG","API"}
+            if len(explicit)>1:
+                h.stop("AMBIGUOUS_PROTEIN", "coordinator_agent")
+            if explicit:
+                gene = next(iter(explicit))
+            handbook = not explicit and bool(re.search(r"(?i)(правил|редакци|справочник)",question))
             snapshot = next((s for s in reversed(snapshots) if s["gene"].upper() == gene or s["accession"] == gene), None)
             if not gene and previous_accession and re.search(r"(?i)(его|него|этот|он)", question):
                 snapshot = next((s for s in reversed(snapshots) if s["accession"] == previous_accession), None)
-            search_args = {"query": question + " " + plan["query"], "top_k": top_k, "threshold": threshold, "accession": snapshot["accession"] if snapshot else None}
+                if snapshot:
+                    gene=snapshot["gene"]
+            if not gene and not handbook:
+                h.stop("AMBIGUOUS_PROTEIN", "coordinator_agent")
+            search_args = {"query": question + " " + plan["query"], "top_k": top_k, "threshold": threshold, "accession": snapshot["accession"] if snapshot else None, "source":"Учебная редакция команды" if handbook else None, "phase":"initial"}
             search = await h.call("rag.search", search_args)
             result["search"] = search
             # Отсутствие нужного белка в снимках требует поиска даже при случайно
@@ -99,6 +115,9 @@ class Engine:
                 entries = await h.call("source.uniprot", {"query": up.get("query", gene)})
                 if len(entries) != 1:
                     h.stop("AMBIGUOUS_PROTEIN" if entries else "NO_EVIDENCE", "uniprot_agent")
+                entry_genes={g.get("geneName",{}).get("value","").upper() for g in entries[0].get("genes",[])}
+                if gene and gene not in entry_genes and gene != entries[0]["primaryAccession"]:
+                    h.stop("SOURCE_IDENTITY_MISMATCH", "uniprot_agent")
                 await self.model(h, "go", {"question": question, "accession": entries[0]["primaryAccession"]})
                 annotations = await h.call("source.quickgo", {"accession": entries[0]["primaryAccession"]})
                 snapshot = make_snapshot(entries[0], annotations)
@@ -107,9 +126,13 @@ class Engine:
                     h.stop("INVALID_SOURCE", "ingestion")
                 await h.call("source.admit", {"snapshot": json.dumps(snapshot)})
                 search_args["accession"] = snapshot["accession"]
+                search_args["phase"] = "after_admission"
                 search = await h.call("rag.search", search_args)
                 result["search"] = search
             evidence = search["accepted"]
+            if snapshot:
+                evidence = [c for c in evidence if c.get("snapshot_id")==snapshot["snapshot_id"]]
+                result["search"]["accepted"] = evidence
             if not evidence:
                 h.stop("NO_EVIDENCE", "retriever")
             if snapshot:
@@ -135,11 +158,20 @@ class Engine:
                     result["tool_results"].append({"name": name, **call})
                     # Инструментальный фрагмент создаёт только код из MCP-ответа.
                     cid = "tool-" + hashlib.sha256(json.dumps(call["result"], sort_keys=True).encode()).hexdigest()[:14]
-                    evidence = [*evidence, {"chunk_id": cid, "status": "current", "version": str(snapshot["source_version"]), "source_name": "MCP " + name, "source_url": snapshot["source_url"], "snapshot_id": snapshot["snapshot_id"], "parent_chunk_ids": [c["chunk_id"] for c in search["accepted"]], "text": json.dumps(call["result"], ensure_ascii=False)}]
+                    is_go=name=="annotation_summary"
+                    parents=[c["chunk_id"] for c in search["accepted"] if c.get("snapshot_id")==snapshot["snapshot_id"] and (not is_go or c.get("source_name")=="QuickGO")]
+                    evidence = [*evidence, {"chunk_id": cid, "status": "current", "version": "snapshot-"+snapshot["snapshot_id"] if is_go else str(snapshot["source_version"]), "source_name": "MCP " + name, "source_url": snapshot["go_source_url"] if is_go else snapshot["source_url"], "snapshot_id": snapshot["snapshot_id"], "parent_chunk_ids": parents, "text": json.dumps(call["result"], ensure_ascii=False)}]
             result["evidence"] = evidence
-            draft = await self.model(h, "answer", {"question": question, "evidence": evidence})
-            verified = await h.call("answer.validate", {"draft": json.dumps(draft), "evidence": json.dumps(evidence)})
-            result["answer"] = verified["answer"]
+            payload = {"question": question, "evidence": evidence}
+            for attempt in range(2):
+                draft = await self.model(h, "answer", payload)
+                verified = await h.call("answer.validate", {"draft": json.dumps(draft), "evidence": json.dumps(evidence)})
+                if verified["valid"]:
+                    result["answer"] = verified["answer"]
+                    break
+                if attempt:
+                    h.stop(verified["reason"], "answer_guard")
+                payload = {**payload, "repair": "Предыдущий черновик отклонён: " + verified["reason"] + ". Убери все цифры и коды из прозы, замени обозначения белков словами. Используй точные ID только внутри citations. Не добавляй утверждения без доказательств.", "previous_draft": draft}
             h.complete()
         except Halt:
             result["answer"] = ""
@@ -151,4 +183,4 @@ class Engine:
         result["state"] = h.state
         if h.state["stop_reason"] == "NO_EVIDENCE":
             result["notice"] = "Нет в базе: недостаточно подтверждённых фрагментов для ответа."
-        return clean(result)
+        return clean(result,max_chars=4_000_000)

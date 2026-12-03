@@ -25,9 +25,12 @@ async def main():
     load_dotenv(ROOT / ".env")
     data = Path(os.getenv("DATA_DIR", ROOT / "runtime"))
     client = None if os.getenv("QDRANT_URL") else QdrantClient(":memory:")
-    rag = RAG(data, client=client)
+    run_data = data / "verification" / str(int(time.time()))
+    rag = RAG(run_data, client=client)
     rag.build_index()
-    engine = Engine(data, rag)
+    # MCP-сервер читает принятые снимки из того же каталога запуска.
+    os.environ["DATA_DIR"] = str(run_data)
+    engine = Engine(run_data, rag)
     report = []
     for question, previous, expected in QUESTIONS:
         start = time.monotonic()
@@ -39,6 +42,9 @@ async def main():
         if "текущей редакции" in question:
             candidates = result["search"].get("candidates", [])
             passed = passed and any(c["status"] == "deprecated" for c in candidates) and "evidence-policy-v1]" not in result["answer"]
+        if "BRAF" in question:
+            trace = (run_data / "traces" / (state["run_id"] + ".jsonl")).read_text()
+            passed = passed and '"tool": "source.uniprot"' in trace and '"tool": "source.admit"' in trace
         row = {"question":question,"expected":expected,"passed":passed,"status":state["status"],"stop_reason":state["stop_reason"],"seconds":round(time.monotonic()-start,2),"answer":result["answer"],"run_id":state["run_id"],"tools":[c["name"] for c in result["tool_results"]],"candidates":[{"id":c["chunk_id"],"status":c["status"],"score":round(c["score"],4)} for c in result["search"].get("candidates",[])]}
         report.append(row)
         print(question, "PASS" if passed else "FAIL", state["stop_reason"], flush=True)
