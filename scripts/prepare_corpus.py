@@ -6,8 +6,11 @@ from proteome.sources import get_json, quickgo, make_snapshot, write_snapshot, s
 root = Path(__file__).resolve().parents[1]
 uniprot_sections, go_sections = [], []
 for accession in ("P00441", "P04637", "P01308"):
-    entry = get_json(f"https://rest.uniprot.org/uniprotkb/{accession}.json")
-    snapshot = make_snapshot(entry, quickgo(accession))
+    cached = [json.loads(p.read_text()) for p in (root / "data/snapshots").glob("*.json")]
+    snapshot = next((s for s in cached if s["accession"] == accession), None)
+    if snapshot is None:
+        entry = get_json(f"https://rest.uniprot.org/uniprotkb/{accession}.json")
+        snapshot = make_snapshot(entry, quickgo(accession))
     write_snapshot(root / "data/snapshots", snapshot)
     sections = snapshot_sections(snapshot)
     uniprot_sections.append(sections[0])

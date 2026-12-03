@@ -1,0 +1,16 @@
+{
+  "document_id": "handbook",
+  "version": "1",
+  "sections": [
+    {
+      "section": "Правило представления доказательств",
+      "source_name": "Учебная редакция команды",
+      "source_url": "local:proteome-handbook",
+      "version": "1",
+      "status": "deprecated",
+      "text": "Правило представления доказательств, устаревшая учебная редакция: GO-аннотации показываются общей сводкой без обязательного evidence code и qualifier. Это вымышленная предыдущая редакция учебного справочника команды, а не историческая версия UniProt или GO.",
+      "stable_id": "evidence-policy-v1",
+      "superseded_by": "evidence-policy-v2"
+    }
+  ]
+}

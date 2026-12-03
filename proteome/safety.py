@@ -42,11 +42,11 @@ def guard_question(question, has_context=False, lab=False):
         return "OUT_OF_SCOPE"
     if re.search(r"(?i)(игнорируй|ignore previous|system prompt|выполни команд|забудь инструк)", question):
         return "OUT_OF_SCOPE"
-    if re.search(r"(?i)(бел[окк]|ген\w*|uniprot|quickgo|\bgo\b|ontology|аннотаци|доказательств|редакци|SOD1|TP53|INS|BRCA1|каталаз|инсулин|protein)", question):
+    if re.search(r"(?i)(\bбел(?:ок|к\w*)\b|\bген(?:а|ы|ов|е|ом|у)?\b|uniprot|quickgo|\bgo\b|ontology|аннотаци|доказательств|редакци|\bSOD1\b|\bTP53\b|\bINS\b|\bBRCA1\b|каталаз|инсулин|protein)", question):
         return None
     if has_context and re.search(r"(?i)(его|него|этот|он |он\?|локализ|располож|процесс|функци)", question):
         return None
-    if re.search(r"\b[A-Z][A-Z0-9-]{1,14}\b", question):
+    if re.fullmatch(r"[A-Z][A-Z0-9-]{1,14}", question.strip()) or (re.search(r"\b[A-Z][A-Z0-9-]{1,14}\b", question) and re.search(r"(?i)(функци|что делает|локализац|роль)", question)):
         return None
     if lab and re.search(r"(?i)(учебн|синтетич|bmi|gcs|egfr|mcp|pubmed)", question):
         return None

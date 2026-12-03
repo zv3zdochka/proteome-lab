@@ -1,0 +1,5 @@
+#!/usr/bin/env python
+"""Совместимое имя CLI: пакет skills-ref 0.1.1 устанавливает agentskills."""
+from skills_ref.cli import main
+
+main()

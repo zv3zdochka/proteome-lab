@@ -2,21 +2,41 @@
 import hashlib
 import json
 import re
+import ssl
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
+import truststore
 from proteome.safety import clean
 
 
 def get_json(url, params=None):
     # URL задаёт код, пользователь и модель передают только параметры.
-    with httpx.Client(timeout=12, follow_redirects=False) as client:
-        response = client.get(url, params=params, headers={"Accept": "application/json"})
+    with httpx.Client(timeout=12, follow_redirects=False, verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)) as client:
+        for attempt in range(2):
+            try:
+                response = client.get(url, params=params, headers={"Accept": "application/json"})
+                break
+            except httpx.TransportError:
+                if attempt:
+                    raise
+                time.sleep(.25)
         response.raise_for_status()
         if len(response.content) > 2_000_000:
             raise ValueError("Ответ источника слишком большой")
-        return clean(response.json())
+        data = response.json()
+        # UniProt full entry содержит огромные references/features. Они не нужны
+        # справочнику и не попадают ни в модель, ни в хранилища.
+        def compact(entry):
+            if "primaryAccession" not in entry:
+                return entry
+            keys = ("primaryAccession", "organism", "entryType", "genes", "proteinDescription", "entryAudit")
+            return {**{k: entry[k] for k in keys if k in entry}, "comments": [c for c in entry.get("comments", []) if c.get("commentType") == "FUNCTION"]}
+        if "rest.uniprot.org" in url:
+            data = {**data, "results": [compact(e) for e in data["results"]]} if "results" in data else compact(data)
+        return clean(data)
 
 
 def uniprot(query):

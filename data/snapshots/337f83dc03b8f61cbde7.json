@@ -1,0 +1,301 @@
+{
+  "accession": "P01308",
+  "gene": "INS",
+  "name": "Insulin",
+  "organism": "Homo sapiens",
+  "function": "Hormone secreted by pancreatic islet beta cells, that is the principal anabolic regulator of glucose, lipid, and protein metabolism and the central controller of blood glucose homeostasis (PubMed:32291281). Acts by binding to and activating the insulin receptor INSR, a receptor tyrosine kinase, triggering INSR autophosphorylation and recruitment/phosphorylation of insulin receptor substrate proteins IRS1 and IRS2, which activate the downstream PI3K/AKT and RAS/MAPK signaling cascades (PubMed:7983060). Through the PI3K/AKT pathway, stimulates glucose uptake into skeletal muscle and adipose tissue by promoting translocation of the glucose transporter GLUT4/SLC2A4 from intracellular storage vesicles to the plasma membrane (PubMed:9235985). In liver and muscle, promotes glycogen synthesis through AKT-mediated inhibitory phosphorylation of glycogen synthase kinase-3 (GSK3), thereby activating glycogen synthase (PubMed:7763247). In the liver, suppresses hepatic glucose production by inhibiting gluconeogenesis, in part through phosphorylation and exclusion of the FOXO1 transcription factor, which downregulates the gluconeogenic enzymes PEPCK and glucose-6-phosphatase (PubMed:12754525). In adipose tissue, promotes lipogenesis and potently suppresses lipolysis, reducing the flux of free fatty acids and glycerol to the liver and thereby further restraining hepatic gluconeogenesis (PubMed:15113941)",
+  "source_version": 285,
+  "source_url": "https://www.uniprot.org/uniprotkb/P01308/entry",
+  "go_source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+  "annotations": [
+    {
+      "goId": "GO:0010629",
+      "goName": "negative regulation of gene expression",
+      "goAspect": "biological_process",
+      "goEvidence": "IDA",
+      "evidenceCode": "ECO:0000314",
+      "qualifier": "acts_upstream_of",
+      "reference": "PMID:31501273",
+      "date": "20210717",
+      "assignedBy": "ARUK-UCL"
+    },
+    {
+      "goId": "GO:0010629",
+      "goName": "negative regulation of gene expression",
+      "goAspect": "biological_process",
+      "goEvidence": "IDA",
+      "evidenceCode": "ECO:0000314",
+      "qualifier": "acts_upstream_of",
+      "reference": "PMID:31501273",
+      "date": "20210717",
+      "assignedBy": "ARUK-UCL"
+    },
+    {
+      "goId": "GO:0002020",
+      "goName": "protease binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:20082125",
+      "date": "20120713",
+      "assignedBy": "UniProt"
+    },
+    {
+      "goId": "GO:0005158",
+      "goName": "insulin receptor binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IBA",
+      "evidenceCode": "ECO:0000318",
+      "qualifier": "enables",
+      "reference": "GO_REF:0000033",
+      "date": "20250306",
+      "assignedBy": "GO_Central"
+    },
+    {
+      "goId": "GO:0005158",
+      "goName": "insulin receptor binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IDA",
+      "evidenceCode": "ECO:0000314",
+      "qualifier": "enables",
+      "reference": "PMID:7556975",
+      "date": "20050722",
+      "assignedBy": "UniProt"
+    },
+    {
+      "goId": "GO:0005158",
+      "goName": "insulin receptor binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:8452530",
+      "date": "20080528",
+      "assignedBy": "BHF-UCL"
+    },
+    {
+      "goId": "GO:0005158",
+      "goName": "insulin receptor binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IDA",
+      "evidenceCode": "ECO:0000314",
+      "qualifier": "enables",
+      "reference": "PMID:9667398",
+      "date": "20080602",
+      "assignedBy": "BHF-UCL"
+    },
+    {
+      "goId": "GO:0005159",
+      "goName": "insulin-like growth factor receptor binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:8452530",
+      "date": "20080528",
+      "assignedBy": "BHF-UCL"
+    },
+    {
+      "goId": "GO:0005179",
+      "goName": "hormone activity",
+      "goAspect": "molecular_function",
+      "goEvidence": "IEA",
+      "evidenceCode": "ECO:0000256",
+      "qualifier": "enables",
+      "reference": "GO_REF:0000002",
+      "date": "20260727",
+      "assignedBy": "InterPro"
+    },
+    {
+      "goId": "GO:0005179",
+      "goName": "hormone activity",
+      "goAspect": "molecular_function",
+      "goEvidence": "IBA",
+      "evidenceCode": "ECO:0000318",
+      "qualifier": "enables",
+      "reference": "GO_REF:0000033",
+      "date": "20250306",
+      "assignedBy": "GO_Central"
+    },
+    {
+      "goId": "GO:0005179",
+      "goName": "hormone activity",
+      "goAspect": "molecular_function",
+      "goEvidence": "NAS",
+      "evidenceCode": "ECO:0000303",
+      "qualifier": "enables",
+      "reference": "PMID:14986111",
+      "date": "20050722",
+      "assignedBy": "UniProt"
+    },
+    {
+      "goId": "GO:0005179",
+      "goName": "hormone activity",
+      "goAspect": "molecular_function",
+      "goEvidence": "IMP",
+      "evidenceCode": "ECO:0000315",
+      "qualifier": "enables",
+      "reference": "PMID:381941",
+      "date": "20080602",
+      "assignedBy": "BHF-UCL"
+    },
+    {
+      "goId": "GO:0005179",
+      "goName": "hormone activity",
+      "goAspect": "molecular_function",
+      "goEvidence": "IC",
+      "evidenceCode": "ECO:0000305",
+      "qualifier": "enables",
+      "reference": "PMID:9667398",
+      "date": "20080602",
+      "assignedBy": "BHF-UCL"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:17051221",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:23302862",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:29512653",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:32296183",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:32296183",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:32296183",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:32296183",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:32296183",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:9388210",
+      "date": "20090923",
+      "assignedBy": "BHF-UCL"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:9388210",
+      "date": "20090923",
+      "assignedBy": "BHF-UCL"
+    },
+    {
+      "goId": "GO:0005515",
+      "goName": "protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:9773776",
+      "date": "20050722",
+      "assignedBy": "UniProt"
+    },
+    {
+      "goId": "GO:0042802",
+      "goName": "identical protein binding",
+      "goAspect": "molecular_function",
+      "goEvidence": "IPI",
+      "evidenceCode": "ECO:0000353",
+      "qualifier": "enables",
+      "reference": "PMID:17472440",
+      "date": "20260725",
+      "assignedBy": "IntAct"
+    }
+  ],
+  "total_hits": 139,
+  "page_info": {
+    "resultsPerPage": 25,
+    "current": 1,
+    "total": 6
+  },
+  "truncated": true,
+  "filters": {
+    "geneProductId": "UniProtKB:P01308",
+    "limit": 25,
+    "exclude_qualifier": "NOT"
+  },
+  "snapshot_id": "337f83dc03b8f61cbde7",
+  "retrieved_at": "2026-12-03T22:05:13.444941+00:00"
+}

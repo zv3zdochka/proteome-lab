@@ -1,0 +1,60 @@
+{
+  "document_id": "handbook",
+  "version": "2",
+  "sections": [
+    {
+      "version": "280",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 функция",
+      "source_name": "UniProt",
+      "source_url": "https://www.uniprot.org/uniprotkb/P00441/entry",
+      "text": "SOD1. Superoxide dismutase [Cu-Zn]. Функция белка человека / human protein function: Destroys radicals which are normally produced within the cells and which are toxic to biological systems (PubMed:18948262, PubMed:24140062). Catalyzes the oxidation of hydrogen sulfide (H2S) to sulfate, playing an important role in detoxifying H2S and limiting the accumulation of reactive sulfur species (RSS) such as persulfides and polysulfides (PubMed:36630448)"
+    },
+    {
+      "version": "316",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 функция",
+      "source_name": "UniProt",
+      "source_url": "https://www.uniprot.org/uniprotkb/P04637/entry",
+      "text": "TP53. Cellular tumor antigen p53. Функция белка человека / human protein function: Multifunctional transcription factor that induces cell cycle arrest, DNA repair or apoptosis upon binding to its target DNA sequence (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:35618207, PubMed:36634798, PubMed:38653238, PubMed:9840937). Acts as a tumor suppressor in many tumor types; induces growth arrest or apoptosis depending on the physiological circumstances and cell type (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17189187, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:38653238, PubMed:9840937). Negatively regulates cell division by controlling expression of a set of genes required for this process (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:9840937). One of the activated genes is an inhibitor of cyclin-dependent kinases. Apoptosis induction seems to be mediated either by stimulation of BAX and FAS antigen expression, or by repression of Bcl-2 expression (PubMed:12524540, PubMed:17189187). Its pro-apoptotic activity is activated via its interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 (PubMed:12524540). However, this activity is inhibited when the interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 is displaced by PPP1R13L/iASPP (PubMed:12524540). In cooperation with mitochondrial PPIF is involved in activating oxidative stress-induced necrosis; the function is largely independent of transcription. Induces the transcription of long intergenic non-coding RNA p21 (lincRNA-p21) and lincRNA-Mkln1. LincRNA-p21 participates in TP53-dependent transcriptional repression leading to apoptosis and seems to have an effect on cell-cycle regulation. Implicated in Notch signaling cross-over. Prevents CDK7 kinase activity when associated to CAK complex in response to DNA damage, thus stopping cell cycle progression. Isoform 2 enhances the transactivation activity of isoform 1 from some but not all TP53-inducible promoters. Isoform 4 suppresses transactivation activity and impairs growth suppression mediated by isoform 1. Isoform 7 inhibits isoform 1-mediated apoptosis. Regulates the circadian clock by repressing CLOCK-BMAL1-mediated transcriptional activation of PER2 (PubMed:24051492)"
+    },
+    {
+      "version": "285",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS функция",
+      "source_name": "UniProt",
+      "source_url": "https://www.uniprot.org/uniprotkb/P01308/entry",
+      "text": "INS. Insulin. Функция белка человека / human protein function: Hormone secreted by pancreatic islet beta cells, that is the principal anabolic regulator of glucose, lipid, and protein metabolism and the central controller of blood glucose homeostasis (PubMed:32291281). Acts by binding to and activating the insulin receptor INSR, a receptor tyrosine kinase, triggering INSR autophosphorylation and recruitment/phosphorylation of insulin receptor substrate proteins IRS1 and IRS2, which activate the downstream PI3K/AKT and RAS/MAPK signaling cascades (PubMed:7983060). Through the PI3K/AKT pathway, stimulates glucose uptake into skeletal muscle and adipose tissue by promoting translocation of the glucose transporter GLUT4/SLC2A4 from intracellular storage vesicles to the plasma membrane (PubMed:9235985). In liver and muscle, promotes glycogen synthesis through AKT-mediated inhibitory phosphorylation of glycogen synthase kinase-3 (GSK3), thereby activating glycogen synthase (PubMed:7763247). In the liver, suppresses hepatic glucose production by inhibiting gluconeogenesis, in part through phosphorylation and exclusion of the FOXO1 transcription factor, which downregulates the gluconeogenic enzymes PEPCK and glucose-6-phosphatase (PubMed:12754525). In adipose tissue, promotes lipogenesis and potently suppresses lipolysis, reducing the flux of free fatty acids and glycerol to the liver and thereby further restraining hepatic gluconeogenesis (PubMed:15113941)"
+    },
+    {
+      "section": "Правило представления доказательств",
+      "source_name": "Учебная редакция команды",
+      "source_url": "local:proteome-handbook",
+      "version": "2",
+      "status": "current",
+      "text": "Правило представления доказательств: каждая GO-аннотация показывается с evidence code, источником и qualifier. Отрицательные NOT-аннотации не включаются в положительную сводку. Число найденных аннотаций не определяет достоверность и полноту знания о белке.",
+      "stable_id": "evidence-policy-v2",
+      "supersedes": "evidence-policy-v1"
+    },
+    {
+      "section": "Учебные методики MCP",
+      "source_name": "Сокращённая справка команды",
+      "source_url": "https://www.kidney.org/ckd-epi-creatinine-equation-2021",
+      "version": "1",
+      "status": "current",
+      "text": "Калькуляторы работают только с вымышленными учебными примерами. ИМТ: масса в килограммах делится на квадрат роста в метрах; категории CDC для взрослых от двадцати лет. СКФ: методика CKD-EPI Creatinine Equation, редакция 2021, единицы и коэффициенты возвращает MCP. GCS суммирует наблюдаемые компоненты. MAP и shock index демонстрируют детерминированный расчёт. Методики и ссылки доступны через list_calculators. Результаты не являются назначениями лечения."
+    }
+  ]
+}

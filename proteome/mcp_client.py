@@ -4,10 +4,12 @@ import json
 import os
 import sys
 import time
+import ssl
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import httpx2
+import truststore
 from jsonschema import Draft202012Validator
 from mcp import Client, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -80,7 +82,7 @@ class MCPRouter:
             async with sse_client(os.getenv("CLINICAL_SSE_URL", "http://127.0.0.1:8000/sse"), timeout=2, sse_read_timeout=7) as streams:
                 yield streams
         else:
-            async with httpx2.AsyncClient(timeout=httpx2.Timeout(10, connect=3)) as http:
+            async with httpx2.AsyncClient(timeout=httpx2.Timeout(10, connect=5), verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)) as http:
                 async with streamable_http_client(os.getenv("PUBMED_MCP_URL", "https://pubmed.caseyjhand.com/mcp"), http_client=http) as streams:
                     yield streams
 
