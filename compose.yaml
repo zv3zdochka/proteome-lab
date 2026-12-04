@@ -13,7 +13,7 @@ services:
     volumes: ["app-data:/data"]
     depends_on:
       qdrant:
-        condition: service_started
+        condition: service_healthy
       clinical-mcp-sse:
         condition: service_healthy
   clinical-mcp-sse:
@@ -27,8 +27,13 @@ services:
       timeout: 3s
       retries: 20
   qdrant:
-    image: qdrant/qdrant:v1.17.0
+    image: qdrant/qdrant:v1.17.1
     volumes: ["qdrant-data:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ': > /dev/tcp/127.0.0.1/6333'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 volumes:
   app-data:
   qdrant-data:

@@ -1,0 +1,17 @@
+{
+  "server_version": "1.17.1",
+  "before": {
+    "chats": 9,
+    "turns": 12,
+    "chunks": 19,
+    "manifest": "3e1bf6a1e84f43ec69caf6dd3f4cb62405e943b35bef775f7fd5c5d3baf067d8"
+  },
+  "after": {
+    "chats": 9,
+    "turns": 12,
+    "chunks": 19,
+    "manifest": "3e1bf6a1e84f43ec69caf6dd3f4cb62405e943b35bef775f7fd5c5d3baf067d8",
+    "index_reused": true
+  },
+  "passed": true
+}

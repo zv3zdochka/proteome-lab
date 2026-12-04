@@ -38,15 +38,12 @@ history = History(DATA)
 if "chat_id" not in st.session_state:
     chats = history.chats()
     st.session_state.chat_id = chats[0]["id"] if chats else history.new_chat()
-if "chat_picker" not in st.session_state:
-    st.session_state.chat_picker=st.session_state.chat_id
 
 
 def new_dialog():
     # Callback выполняется один раз до rerun; не создаём чат внутри st.rerun.
     cid=history.new_chat()
     st.session_state.chat_id=cid
-    st.session_state.chat_picker=cid
 
 
 with st.sidebar:
@@ -54,7 +51,9 @@ with st.sidebar:
     page = st.radio("Раздел", ["Чат", "Лаборатория MCP", "База знаний", "Трасса"])
     st.button("Новый диалог", use_container_width=True, on_click=new_dialog)
     chats = history.chats()
-    chat_id = st.selectbox("История диалогов", [c["id"] for c in chats], key="chat_picker", format_func=lambda cid: next(c["title"] for c in chats if c["id"] == cid))
+    # При добавлении чата меняется порядок options. Новый ключ исключает
+    # восстановление прежнего индекса selectbox в изменённом списке.
+    chat_id = st.selectbox("История диалогов", [c["id"] for c in chats], index=next((i for i,c in enumerate(chats) if c["id"]==st.session_state.chat_id),0), key="history-picker-"+str(len(chats)), format_func=lambda cid: next(c["title"] for c in chats if c["id"] == cid)+" · "+cid[:8])
     st.session_state.chat_id = chat_id
     st.divider()
     st.subheader("Поиск RAG")

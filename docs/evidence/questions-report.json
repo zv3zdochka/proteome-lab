@@ -1,0 +1,258 @@
+[
+  {
+    "question": "Какую функцию выполняет белок SOD1 у человека?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 7.58,
+    "answer": "Этот белок разрушает радикалы, которые токсичны для биологических систем. [c-603fec329bf479]\n\nЭтот белок катализирует окисление сероводорода до сульфата, играя важную роль в детоксикации сероводорода и ограничении накопления реакционноспособных серосодержащих соединений. [c-603fec329bf479]\n\nЭтот белок обладает активностью супероксиддисмутазы. [c-944eed7a0d4653]\n\nЭтот белок участвует в положительной регуляции каскада MAPK. [c-944eed7a0d4653]\n\nЭтот белок связывается с белками. [c-f8a161468cfd7a]",
+    "run_id": "aa7448b22b624bc69ad01b1e48d068f3",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-603fec329bf479",
+        "status": "current",
+        "score": 0.8786
+      },
+      {
+        "id": "c-944eed7a0d4653",
+        "status": "current",
+        "score": 0.8783
+      },
+      {
+        "id": "c-f8a161468cfd7a",
+        "status": "current",
+        "score": 0.8035
+      },
+      {
+        "id": "c-03715b6170992f",
+        "status": "current",
+        "score": 0.7989
+      }
+    ]
+  },
+  {
+    "question": "Где локализуется белок SOD1 согласно GO-аннотациям?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 5.19,
+    "answer": "Этот белок локализуется на плазматической мембране [c-944eed7a0d4653] [tool-13c81ca7634462]",
+    "run_id": "bd856af172254b39b7b374c4f6613208",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-944eed7a0d4653",
+        "status": "current",
+        "score": 0.8971
+      },
+      {
+        "id": "c-f8a161468cfd7a",
+        "status": "current",
+        "score": 0.8468
+      },
+      {
+        "id": "c-603fec329bf479",
+        "status": "current",
+        "score": 0.8371
+      },
+      {
+        "id": "c-03715b6170992f",
+        "status": "current",
+        "score": 0.8365
+      }
+    ]
+  },
+  {
+    "question": "А в каких биологических процессах он участвует?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 6.22,
+    "answer": "Этот белок участвует в положительной регуляции каскада MAPK. [c-944eed7a0d4653]",
+    "run_id": "ff107bcef5e442bfb20cce55df631342",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-944eed7a0d4653",
+        "status": "current",
+        "score": 0.8672
+      },
+      {
+        "id": "c-f8a161468cfd7a",
+        "status": "current",
+        "score": 0.8472
+      },
+      {
+        "id": "c-03715b6170992f",
+        "status": "current",
+        "score": 0.8426
+      },
+      {
+        "id": "c-603fec329bf479",
+        "status": "current",
+        "score": 0.8366
+      }
+    ]
+  },
+  {
+    "question": "Покажи GO-коды и статистику аннотаций белка SOD1",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 11.22,
+    "answer": "Этот белок обладает активностью супероксиддисмутазы. [c-944eed7a0d4653] [c-03715b6170992f] [tool-13c81ca7634462]\n\nЭтот белок связывает ионы меди. [c-03715b6170992f] [tool-13c81ca7634462]\n\nЭтот белок участвует в связывании белков. [c-f8a161468cfd7a] [c-03715b6170992f] [tool-13c81ca7634462]\n\nЭтот белок локализуется в плазматической мембране. [c-944eed7a0d4653] [tool-13c81ca7634462]\n\nЭтот белок участвует в положительной регуляции каскада MAPK. [c-944eed7a0d4653] [tool-13c81ca7634462]\n\nЭтот белок разрушает радикалы, токсичные для биологических систем. [c-603fec329bf479] [tool-13c81ca7634462]\n\nЭтот белок катализирует окисление сероводорода до сульфата. [c-603fec329bf479] [tool-13c81ca7634462]",
+    "run_id": "310633ad2b5d41abb169e011fca3199f",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-944eed7a0d4653",
+        "status": "current",
+        "score": 0.8973
+      },
+      {
+        "id": "c-f8a161468cfd7a",
+        "status": "current",
+        "score": 0.8693
+      },
+      {
+        "id": "c-03715b6170992f",
+        "status": "current",
+        "score": 0.8621
+      },
+      {
+        "id": "c-603fec329bf479",
+        "status": "current",
+        "score": 0.8526
+      }
+    ]
+  },
+  {
+    "question": "Какое правило представления доказательств GO-аннотаций действует в текущей редакции справочника?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 4.07,
+    "answer": "Каждая GO-аннотация показывается с evidence code, источником и qualifier. [evidence-policy-v2]\n\nОтрицательные NOT-аннотации не включаются в положительную сводку. [evidence-policy-v2]\n\nЧисло найденных аннотаций не определяет достоверность и полноту знания о белке. [evidence-policy-v2]",
+    "run_id": "911903664d064e9ca5744a2daed582b4",
+    "tools": [],
+    "candidates": [
+      {
+        "id": "evidence-policy-v1",
+        "status": "deprecated",
+        "score": 0.9224
+      },
+      {
+        "id": "evidence-policy-v2",
+        "status": "current",
+        "score": 0.9186
+      }
+    ]
+  },
+  {
+    "question": "Какую функцию выполняет белок BRAF у человека?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 12.11,
+    "answer": "Этот белок является протеинкиназой, участвующей в передаче митогенных сигналов от клеточной мембраны к ядру. [c-596833bbb5939a]\n\nЭтот белок фосфорилирует другие белки, активируя MAP-киназный сигнальный путь. [c-596833bbb5939a]\n\nЭтот белок обладает активностью серин/треониновой протеинкиназы. [c-e3bc0cbf84bf38]\n\nЭтот белок обладает активностью MAP-киназной киназы. [c-e3bc0cbf84bf38]\n\nЭтот белок может играть роль в постсинаптических ответах нейронов гиппокампа. [c-596833bbb5939a]",
+    "run_id": "a45dce793a3446a2b68cadd7e4bb0eb0",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-596833bbb5939a",
+        "status": "current",
+        "score": 0.8995
+      },
+      {
+        "id": "c-e3bc0cbf84bf38",
+        "status": "current",
+        "score": 0.8716
+      },
+      {
+        "id": "c-3929420bcb688a",
+        "status": "current",
+        "score": 0.7922
+      },
+      {
+        "id": "c-5d6b033d04156a",
+        "status": "current",
+        "score": 0.792
+      }
+    ]
+  },
+  {
+    "question": "Какую функцию выполняет белок FICTGENE999 у человека?",
+    "expected": "STOPPED",
+    "passed": true,
+    "status": "STOPPED",
+    "stop_reason": "NO_EVIDENCE",
+    "seconds": 2.2,
+    "answer": "",
+    "run_id": "b387d1dd62f54ca9bf61c71b6df93f6b",
+    "tools": [],
+    "candidates": [
+      {
+        "id": "c-d847594df09717",
+        "status": "current",
+        "score": 0.8671
+      },
+      {
+        "id": "c-e3bc0cbf84bf38",
+        "status": "current",
+        "score": 0.8558
+      },
+      {
+        "id": "c-de2f760562bc21",
+        "status": "current",
+        "score": 0.8532
+      },
+      {
+        "id": "c-67e71c7b1929b0",
+        "status": "current",
+        "score": 0.8523
+      },
+      {
+        "id": "c-944eed7a0d4653",
+        "status": "current",
+        "score": 0.8473
+      },
+      {
+        "id": "c-596833bbb5939a",
+        "status": "current",
+        "score": 0.8457
+      },
+      {
+        "id": "c-f8a161468cfd7a",
+        "status": "current",
+        "score": 0.8392
+      },
+      {
+        "id": "c-5d6b033d04156a",
+        "status": "current",
+        "score": 0.8357
+      }
+    ]
+  }
+]

@@ -3,6 +3,7 @@ import asyncio
 import json
 import os
 import time
+import ssl
 from pathlib import Path
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient
@@ -11,6 +12,9 @@ from proteome.mcp_client import MCPRouter
 from proteome.provider import RouterAI
 from proteome.rag import RAG
 from proteome.sources import uniprot, quickgo
+from openai import AsyncOpenAI
+import httpx
+import truststore
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
@@ -41,6 +45,17 @@ async def main():
     await check("PubMed MCP live + cache", pubmed)
     if os.getenv("ROUTERAI_API_KEY"):
         await check("RouterAI structured plan", lambda: RouterAI().call("coordinator", {"question": "Функция белка SOD1", "previous_accession": None}))
+        async def model_tools():
+            tools=await router.discover("stdio")
+            bmi=next(t for t in tools if t["name"]=="bmi")
+            async with AsyncOpenAI(api_key=os.environ["ROUTERAI_API_KEY"],base_url=os.getenv("ROUTERAI_BASE_URL","https://routerai.ru/api/v1"),max_retries=0,timeout=30,http_client=httpx.AsyncClient(verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT))) as model:
+                response=await model.chat.completions.create(model=os.getenv("ROUTERAI_MODEL","deepseek/deepseek-v4-flash"),messages=[{"role":"user","content":"Вызови инструмент bmi для вымышленного учебного примера: масса 70 кг, рост 175 см. Не считай сам."}],tools=[{"type":"function","function":{"name":"bmi","description":bmi["description"],"parameters":bmi["inputSchema"]}}],tool_choice="required",max_tokens=300,extra_body={"provider":{"order":["yandex"]}})
+            calls=response.choices[0].message.tool_calls
+            assert calls and calls[0].function.name=="bmi"
+            result=await router.call("stdio","bmi",json.loads(calls[0].function.arguments))
+            assert result["result"]["value"]==22.86
+            return {"tool":"bmi","value":result["result"]["value"],"protocol":"real stdio MCP"}
+        await check("RouterAI tool calling + real MCP",model_tools)
         async def dialog():
             # Вне Docker — реальная embedded Qdrant, в Docker — сетевой сервис.
             client = None if os.getenv("QDRANT_URL") else QdrantClient(":memory:")
