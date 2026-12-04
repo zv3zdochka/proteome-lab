@@ -16,6 +16,7 @@ from mcp.client.stdio import stdio_client
 from mcp.client.sse import sse_client
 from mcp.client.streamable_http import streamable_http_client
 from mcp.shared.message import SessionMessage
+from proteome.safety import clean
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {"proteome", "stdio", "sse", "pubmed"}
@@ -117,6 +118,7 @@ class MCPRouter:
             if source == "pubmed" and tool.name not in PUBMED_TOOLS:
                 continue
             tools.append({"name": tool.name, "title": tool.title or tool.name, "description": tool.description or "", "inputSchema": strict_schema(tool.input_schema)})
+        tools=clean(tools)
         self.catalog[source] = tools
         return tools
 
@@ -148,5 +150,7 @@ class MCPRouter:
             except json.JSONDecodeError:
                 body = {"text": "\n".join(texts)}
         if source == "pubmed":
+            body=clean(body)
+            packets=clean(packets)
             self.cache[key] = (time.monotonic() + 600, body)
-        return {"result": body, "packets": packets, "cached": False}
+        return clean({"result": body, "packets": packets, "cached": False})

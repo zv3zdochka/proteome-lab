@@ -44,3 +44,12 @@ def test_new_snapshot_supersedes_old_sections():
     assert result[0]["sections"][0]["status"]=="deprecated"
     assert result[0]["sections"][0]["superseded_by_snapshot"]=="new"
     assert result[0]["sections"][1]["status"]=="current"
+
+
+def test_verification_index_does_not_replace_application_index(tmp_path):
+    from qdrant_client import QdrantClient
+    from proteome.rag import RAG
+    client=QdrantClient(":memory:")
+    app=RAG(tmp_path/"application",client=client)
+    check=RAG(tmp_path/"verification",client=client)
+    assert app.collection!=check.collection

@@ -56,3 +56,18 @@ def test_codes_counts_and_table_cannot_enter_prose(text):
     from proteome.safety import check_draft, SafetyError
     with pytest.raises(SafetyError, match="VALUE_PROVENANCE"):
         check_draft({"claims":[{"text":text,"citations":["source"]}]},[{"chunk_id":"source","status":"current"}])
+
+
+@pytest.mark.asyncio
+async def test_external_pii_is_rejected_before_cache(monkeypatch):
+    from types import SimpleNamespace
+    from proteome.mcp_client import MCPRouter
+    from proteome.safety import SafetyError
+    router=MCPRouter()
+    router.catalog["pubmed"]=[{"name":"pubmed_search_articles","inputSchema":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":False}}]
+    async def execute(source,operation):
+        return SimpleNamespace(is_error=False,structured_content={"text":"person@example.com"},content=[]),[]
+    monkeypatch.setattr(router,"execute",execute)
+    with pytest.raises(SafetyError):
+        await router.call("pubmed","pubmed_search_articles",{"query":"protein"})
+    assert router.cache=={}

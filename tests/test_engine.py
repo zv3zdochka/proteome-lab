@@ -32,8 +32,11 @@ async def test_grounded_engine_with_real_mcp_and_fake_provider(tmp_path):
             return {"accepted": [c], "candidates": [c]}
     class FakeProvider:
         async def call(self, role, payload):
-            if role == "coordinator": return {"query": "SOD1 function", "gene": "SOD1", "need_go": True}
+            if role == "coordinator":
+                assert len(payload["skill_catalog"])==2
+                return {"query": "SOD1 function", "gene": "SOD1", "need_go": True}
             if role == "answer": return {"claims": [{"text": "Белок участвует в антиоксидантной защите.", "citations": ["source-function"]}]}
+            if role == "go": assert "Нельзя" in payload["trusted_skill"]
             return {"query": "SOD1", "aspects": ["function"]}
     result = await Engine(tmp_path, rag=FakeRag(), provider=FakeProvider()).run("Расскажи о белке SOD1 и его GO-аннотациях")
     assert result["state"]["status"] == "COMPLETED"
@@ -75,3 +78,34 @@ async def test_explicit_target_cannot_be_replaced_by_source_agent(tmp_path,monke
     result=await mod.Engine(tmp_path,rag=Rag(),provider=Provider()).run("Какую функцию выполняет белок SOD1?")
     assert result["state"]["stop_reason"]=="SOURCE_IDENTITY_MISMATCH"
     assert not result["answer"]
+
+
+@pytest.mark.asyncio
+async def test_second_search_after_admission_is_not_cached(tmp_path,monkeypatch):
+    import proteome.engine as mod
+    s=next(json.loads(p.read_text()) for p in Path("data/snapshots").glob("*.json") if json.loads(p.read_text())["gene"]=="SOD1")
+    entry={"primaryAccession":s["accession"],"entryType":"UniProtKB reviewed (Swiss-Prot)","organism":{"taxonId":9606,"scientificName":s["organism"]},"genes":[{"geneName":{"value":"SOD1"}}],"proteinDescription":{"recommendedName":{"fullName":{"value":s["name"]}}},"entryAudit":{"entryVersion":s["source_version"]},"comments":[{"commentType":"FUNCTION","texts":[{"value":s["function"]}]}]}
+    monkeypatch.setattr(mod,"uniprot",lambda query:[entry])
+    monkeypatch.setattr(mod,"quickgo",lambda accession:{k:s[k] for k in ("annotations","total_hits","page_info","truncated","filters")})
+    class Rag:
+        calls=0
+        snapshot=None
+        def search(self,**args):
+            self.calls+=1
+            if not self.snapshot: return {"accepted":[],"candidates":[]}
+            c={"chunk_id":"fresh","status":"current","snapshot_id":self.snapshot["snapshot_id"],"text":"Функция белка","source_name":"UniProt"}
+            return {"accepted":[c],"candidates":[c]}
+        def admit(self,snapshot,deadline=None):
+            self.snapshot=snapshot
+            from proteome.sources import write_snapshot
+            write_snapshot(tmp_path/"snapshots",snapshot)
+            return {"status":"ready"}
+    class Provider:
+        async def call(self,role,payload):
+            if role=="coordinator": return {"query":"SOD1","gene":"SOD1","need_go":False}
+            if role=="answer": return {"claims":[{"text":"Функция белка подтверждена источником.","citations":["fresh"]}]}
+            return {"query":"SOD1","aspects":["function"]}
+    rag=Rag()
+    result=await mod.Engine(tmp_path,rag=rag,provider=Provider()).run("Какую функцию выполняет белок SOD1?")
+    assert rag.calls==2
+    assert result["state"]["status"]=="COMPLETED",result["state"]["stop_reason"]

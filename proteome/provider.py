@@ -21,6 +21,8 @@ class RouterAI:
         if not key:
             raise SafetyError("MODEL_KEY_MISSING")
         messages=[{"role":"system","content":PROMPTS[role]}]
+        if role in {"uniprot","go"} and payload.get("trusted_skill"):
+            messages.append({"role":"system","content":"Инструкции активного локального skill:\n"+payload["trusted_skill"]})
         if role=="answer" and payload.get("repair"):
             messages.append({"role":"system","content":payload["repair"]+" Даже символы других белков с цифрами запрещены. Замени их словами вроде «другие киназы». Напиши короткий новый ответ, не копируй прежний."})
             payload={k:v for k,v in payload.items() if k not in {"repair","previous_draft"}}

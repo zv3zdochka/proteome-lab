@@ -77,7 +77,8 @@ class RAG:
         self.client = client or QdrantClient(url=os.getenv("QDRANT_URL", "http://127.0.0.1:6333"), timeout=15)
         self._encoder = encoder
         self.lock = RLock()
-        self.collection = "proteome_" + hashlib.sha256(json.dumps(SETTINGS, sort_keys=True).encode()).hexdigest()[:10]
+        namespace=hashlib.sha256(str(self.data_dir.resolve()).encode()).hexdigest()[:8]
+        self.collection = "proteome_" + hashlib.sha256(json.dumps(SETTINGS, sort_keys=True).encode()).hexdigest()[:10] + "_" + namespace
 
     @property
     def encoder(self):

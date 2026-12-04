@@ -84,7 +84,9 @@ class Engine:
             checked = await h.call("guard", {"question": question, "has_context": bool(previous_accession)})
             if checked["reason"]:
                 h.stop(checked["reason"], actor="scope_guard")
-            plan = await self.model(h, "coordinator", {"question": question, "previous_accession": previous_accession})
+            await h.call("skills.scan", {})
+            catalog=await h.call("skills.catalog", {})
+            plan = await self.model(h, "coordinator", {"question": question, "previous_accession": previous_accession, "skill_catalog":catalog})
             if not isinstance(plan.get("query"), str) or not isinstance(plan.get("gene"), str) or not isinstance(plan.get("need_go"), bool):
                 h.stop("MODEL_FORMAT_ERROR", "coordinator_agent")
             snapshots = self.snapshots()
@@ -110,15 +112,16 @@ class Engine:
             if not search["accepted"] or (gene and snapshot is None):
                 await h.call("skills.scan", {})
                 await h.call("skills.catalog", {})
-                await h.call("skills.read_skill", {"name": "build-protein-evidence"})
-                up = await self.model(h, "uniprot", {"question": question, "gene": gene})
+                protein_skill=await h.call("skills.read_skill", {"name": "build-protein-evidence"})
+                up = await self.model(h, "uniprot", {"question": question, "gene": gene, "trusted_skill":protein_skill["instructions"]})
                 entries = await h.call("source.uniprot", {"query": up.get("query", gene)})
                 if len(entries) != 1:
                     h.stop("AMBIGUOUS_PROTEIN" if entries else "NO_EVIDENCE", "uniprot_agent")
                 entry_genes={g.get("geneName",{}).get("value","").upper() for g in entries[0].get("genes",[])}
                 if gene and gene not in entry_genes and gene != entries[0]["primaryAccession"]:
                     h.stop("SOURCE_IDENTITY_MISMATCH", "uniprot_agent")
-                await self.model(h, "go", {"question": question, "accession": entries[0]["primaryAccession"]})
+                go_skill=await h.call("skills.read_skill", {"name": "inspect-go-evidence"})
+                await self.model(h, "go", {"question": question, "accession": entries[0]["primaryAccession"],"trusted_skill":go_skill["instructions"]})
                 annotations = await h.call("source.quickgo", {"accession": entries[0]["primaryAccession"]})
                 snapshot = make_snapshot(entries[0], annotations)
                 valid = await h.call("skills.run_script", {"name": "build-protein-evidence", "script": "validate_protein.py", "payload": json.dumps(snapshot)})
@@ -147,8 +150,8 @@ class Engine:
                 args = {"snapshot_id": snapshot["snapshot_id"], "accession": snapshot["accession"]}
                 names = ["protein_lookup"]
                 if plan["need_go"]:
-                    await self.model(h, "go", {"question": question, "accession": snapshot["accession"]})
-                    await h.call("skills.read_skill", {"name": "inspect-go-evidence"})
+                    go_skill=await h.call("skills.read_skill", {"name": "inspect-go-evidence"})
+                    await self.model(h, "go", {"question": question, "accession": snapshot["accession"],"trusted_skill":go_skill["instructions"]})
                     checked_go = await h.call("skills.run_script", {"name": "inspect-go-evidence", "script": "validate_annotations.py", "payload": json.dumps({"annotations": snapshot["annotations"]})})
                     if not checked_go["valid"]:
                         h.stop("INVALID_SOURCE")
