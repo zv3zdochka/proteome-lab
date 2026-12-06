@@ -1,0 +1,154 @@
+:root {
+    --paper: #fcfbf8;
+    --rail: #f2f1eb;
+    --ink: #172a23;
+    --muted: #56655c;
+    --green: #206452;
+    --green-dark: #174e3f;
+    --selected: #dce8df;
+    --border: #dedfd7;
+    --surface: #fffefa;
+}
+
+[data-testid="stAppViewContainer"], [data-testid="stMain"] { background: var(--paper); }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stSidebar"] {
+    background: var(--rail);
+    border-right: 1px solid var(--border);
+    width: 276px;
+}
+[data-testid="stSidebarUserContent"] { padding: 1.1rem 1rem 1.25rem; }
+[data-testid="stSidebarUserContent"] > [data-testid="stVerticalBlock"] { gap: .75rem; }
+[data-testid="stMainBlockContainer"] { max-width: 1152px; padding: 1.75rem 3.25rem 3rem; }
+
+.workspace-brand { display: flex; align-items: center; gap: .7rem; margin: .25rem 0 .45rem; }
+.brand-mark, .welcome-mark {
+    border: 1px solid #cdded3;
+    background: var(--selected);
+    color: var(--green-dark);
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+}
+.brand-mark { width: 42px; height: 42px; flex: none; font-size: 23px; }
+.workspace-brand strong { font-size: 19px; letter-spacing: -.035em; color: var(--ink); }
+.workspace-brand small { display: block; font-size: 11px; color: var(--muted); line-height: 1.4; }
+.rail-label { border-top: 1px solid var(--border); padding-top: .9rem; font-size: .75rem; font-weight: 650; color: var(--muted); }
+p.rail-note { font-size: .74rem; line-height: 1.5; color: var(--muted); margin: .1rem 0 0; }
+
+.st-key-workspace-nav [data-testid="stVerticalBlock"],
+.st-key-dialog-history [data-testid="stVerticalBlock"] { gap: .15rem; }
+.st-key-workspace-nav button,
+.st-key-dialog-history button { justify-content: flex-start; text-align: left; min-height: 36px; border: 0; }
+.st-key-workspace-nav button p { font-size: .9rem; }
+.st-key-dialog-history button p { font-size: .8rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-key-dialog-history button > [data-testid="stMarkdownContainer"] { min-width: 0; }
+.st-key-workspace-nav button[kind="secondary"],
+.st-key-dialog-history button[kind="secondary"] { background: var(--selected); color: var(--green-dark); }
+.st-key-workspace-nav button:hover,
+.st-key-dialog-history button:hover { background: #e4e9e0; color: var(--green-dark); }
+
+.workspace-heading { border-bottom: 1px solid var(--border); padding: 0 0 1rem; margin-bottom: .65rem; }
+.workspace-heading h1 { font-size: 1.75rem; margin: 0; padding: 0; letter-spacing: -.045em; line-height: 1.2; color: var(--ink); }
+.workspace-heading p { color: var(--muted); font-size: .85rem; margin: .25rem 0 0; }
+[data-testid="stButton"] > button, [data-testid="stPopoverButton"], [data-testid="stDownloadButton"] > button {
+    border-radius: 9px;
+}
+button[kind="primary"] { background: var(--green); border-color: var(--green); color: #fff; }
+button[kind="primary"]:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+
+.st-key-conversation { width: 100%; max-width: 785px; margin: 0 auto; }
+.st-key-conversation > [data-testid="stVerticalBlock"] { gap: 1.2rem; }
+.st-key-conversation [data-testid="stChatMessage"] {
+    background: none;
+    padding: .2rem 0;
+    gap: .8rem;
+    align-items: flex-start;
+}
+.st-key-conversation [data-testid="stChatMessageContent"] { min-width: 0; }
+.st-key-conversation [data-testid="stChatMessageContent"] p { line-height: 1.6; overflow-wrap: anywhere; }
+.st-key-conversation [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    width: fit-content;
+    min-width: 0;
+    max-width: min(86%, 655px);
+    align-self: flex-end;
+    margin-left: auto;
+    border: 1px solid #d6e5db;
+    background: #e6efe7;
+    padding: .67rem .95rem;
+    border-radius: 16px 16px 5px 16px;
+}
+.st-key-conversation [data-testid="stChatMessageAvatarUser"] { display: none; }
+.st-key-conversation [data-testid^="stChatMessageAvatar"]:not([data-testid="stChatMessageAvatarUser"]) {
+    background: var(--green);
+    color: #fff;
+    border-radius: 11px;
+}
+.st-key-conversation [data-testid="stChatMessageContent"] > [data-testid="stVerticalBlock"] { gap: .55rem; }
+.st-key-conversation [class*="st-key-reply-status-"] [data-testid="stAlertContainer"] {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--muted);
+}
+.st-key-conversation [class*="st-key-reply-status-"] [data-testid="stAlertContainer"] p {
+    color: var(--muted);
+    font-size: .72rem;
+}
+.st-key-conversation [class*="st-key-reply-status-"] [data-testid="stAlertContainer"] svg { width: .85rem; height: .85rem; }
+.chat-welcome { text-align: center; padding: clamp(2.2rem, 11vh, 7rem) 1rem 2rem; }
+.welcome-mark { width: 54px; height: 54px; margin: 0 auto 1.1rem; font-size: 29px; }
+.chat-welcome h2 { font-size: clamp(1.48rem, 3.4vw, 2.45rem); letter-spacing: -.048em; margin: 0; color: var(--ink); padding: 0; }
+.chat-welcome p { max-width: 430px; margin: .75rem auto 1.35rem; font-size: .95rem; line-height: 1.55; color: var(--muted); }
+.example-prompt { display: inline-block; border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; color: var(--muted); font-size: .81rem; }
+[data-testid="stBottom"] > div { background: var(--paper); }
+[data-testid="stBottomBlockContainer"] { max-width: 880px; padding: .65rem 2.2rem 1.2rem; }
+[data-testid="stChatInput"] { background: var(--surface); border-radius: 17px; }
+[data-testid="stChatInput"] [data-baseweb="textarea"] { border-color: #b6cabc; border-radius: 15px; background: var(--surface); }
+[data-testid="stChatInput"] textarea { min-height: 48px; }
+[data-testid="stChatInputSubmitButton"] { color: var(--green); border-radius: 10px; }
+[data-testid="stChatInputSubmitButton"]:not(:disabled) { background: var(--green); color: white; }
+
+[data-testid="stExpander"] details { border-color: var(--border); border-radius: 10px; background: var(--surface); }
+[data-testid="stExpander"] summary { padding-top: .55rem; padding-bottom: .55rem; }
+[data-testid="stExpander"] summary p { font-size: .88rem; font-weight: 550; }
+[data-testid="stCaptionContainer"] p { color: var(--muted); }
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stDataFrame"] { min-width: 0; }
+.st-key-lab-form, .st-key-lab-result { background: var(--surface); }
+.st-key-lab-form h2, .st-key-lab-result h2 { font-size: 1.05rem; padding: 0 0 .25rem; }
+.st-key-lab-result [data-testid="stMetricValue"] { color: var(--green-dark); }
+
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] { padding: 3.25rem 1rem 1.5rem; }
+    [data-testid="stBottomBlockContainer"] { padding: .55rem .85rem .75rem; }
+    .workspace-heading h1 { font-size: 1.5rem; }
+    .workspace-heading p { font-size: .78rem; }
+    .st-key-conversation [data-testid="stChatMessage"] { gap: .5rem; }
+    .st-key-conversation [data-testid^="stChatMessageAvatar"] { width: 28px; height: 28px; }
+    .st-key-conversation [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { max-width: 91%; }
+    [data-testid="stHorizontalBlock"]:has(.st-key-lab-form) { flex-direction: column; }
+    [data-testid="stHorizontalBlock"]:has(.st-key-lab-form) > [data-testid="stColumn"] { width: 100%; }
+}
+
+[data-testid="stSidebarHeader"] { padding: .5rem .85rem 0; min-height: 34px; }
+[data-testid="stSidebarUserContent"] { padding-top: .15rem; }
+.st-key-workspace-nav [data-testid="stElementContainer"],
+.st-key-dialog-history [data-testid="stElementContainer"] { margin: 0; }
+.st-key-workspace-nav button > div,
+.st-key-dialog-history button > div { width: 100%; }
+.st-key-workspace-nav button > div > span,
+.st-key-dialog-history button > div > span {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    gap: .55rem;
+}
+.st-key-dialog-history button [data-testid="stMarkdownContainer"] { min-width: 0; overflow: hidden; }
+.st-key-dialog-history button [data-testid="stIconMaterial"] { flex-shrink: 0; }
+.st-key-conversation [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p { margin-bottom: 0; }
+
+@media (min-width: 769px) and (max-width: 1090px) {
+    [data-testid="stSidebar"][aria-expanded="true"] { width: 240px !important; }
+    [data-testid="stMainBlockContainer"] { padding-right: 1.8rem; padding-left: 1.8rem; }
+}
