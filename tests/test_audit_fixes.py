@@ -168,3 +168,15 @@ def test_uniprot_prefers_exact_gene_before_protein_name(monkeypatch):
     monkeypatch.setattr(mod,'get_json',get)
     assert mod.uniprot('CAT')[0]['primaryAccession']=='P04040'
     assert len(queries)==1 and 'protein_name' not in queries[0]
+
+
+def test_colocalization_is_not_direct_location():
+    from proteome.safety import check_draft, SafetyError
+    chunk = {"chunk_id": "go", "status": "current",
+             "text": "plasma membrane; aspect=cellular_component; qualifier=colocalizes_with; reference=PMID"}
+    claim = {"text": "Этот белок локализуется в плазматической мембране.", "citations": ["go"],
+             "supports": [{"id": "go", "quote": "plasma membrane"}]}
+    with pytest.raises(SafetyError, match="GROUNDING_FAILED"):
+        check_draft({"claims": [claim]}, [chunk], require_support=True)
+    claim["text"] = "Этот белок колокализуется с плазматической мембраной."
+    assert claim["text"] in check_draft({"claims": [claim]}, [chunk], require_support=True)

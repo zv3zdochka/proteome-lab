@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Чат RouterAI + RAG + ссылки",
+    "passed": true
+  },
+  {
+    "name": "Уточнение внутри настоящего чата",
+    "passed": true
+  },
+  {
+    "name": "Общий вопрос GO в настоящем чате",
+    "passed": true
+  },
+  {
+    "name": "Тревожный запрос останавливается без ответа",
+    "passed": true
+  },
+  {
+    "name": "Stdio BMI + настоящий инспектор",
+    "passed": true
+  },
+  {
+    "name": "Ошибка параметров не ломает UI",
+    "passed": true
+  },
+  {
+    "name": "Сетевой SSE MAP",
+    "passed": true
+  },
+  {
+    "name": "Внешний PubMed MCP + кэш между rerun",
+    "passed": true
+  },
+  {
+    "name": "Ask приостанавливает и возобновляет индексирование",
+    "passed": true
+  },
+  {
+    "name": "Отказ человека",
+    "passed": true
+  },
+  {
+    "name": "Просмотр и скачивание трассы",
+    "passed": true
+  },
+  {
+    "name": "История сохраняется после перезагрузки",
+    "passed": true
+  }
+]

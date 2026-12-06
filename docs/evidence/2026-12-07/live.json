@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "name": "UniProt live",
+      "status": "passed",
+      "seconds": 0.63,
+      "result": {
+        "matches": 1
+      }
+    },
+    {
+      "name": "QuickGO live",
+      "status": "passed",
+      "seconds": 1.11,
+      "result": {
+        "rows": 100
+      }
+    },
+    {
+      "name": "PubMed MCP live + cache",
+      "status": "passed",
+      "seconds": 10.49,
+      "result": {
+        "tools": [
+          "pubmed_search_articles",
+          "pubmed_fetch_articles"
+        ],
+        "result": {
+          "query": "SOD1 protein",
+          "offset": 0,
+          "pmids": [
+            "39706636",
+            "38056310"
+          ],
+          "summaries": [],
+          "searchUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=SOD1%20protein",
+          "totalCount": 10933,
+          "effectiveQuery": "SOD1 protein",
+          "appliedFilters": {}
+        },
+        "cache_verified": true
+      }
+    },
+    {
+      "name": "RouterAI structured plan",
+      "status": "passed",
+      "seconds": 3.01,
+      "result": {
+        "query": "функция белка SOD1",
+        "gene": "SOD1",
+        "need_go": true,
+        "in_scope": true
+      }
+    },
+    {
+      "name": "RouterAI tool calling + real MCP",
+      "status": "passed",
+      "seconds": 10.09,
+      "result": {
+        "tool": "bmi",
+        "value": 22.86,
+        "protocol": "real stdio MCP"
+      }
+    },
+    {
+      "name": "Full RouterAI RAG MCP dialog",
+      "status": "passed",
+      "seconds": 59.43,
+      "result": {
+        "answer": "Этот белок разрушает радикалы, токсичные для биологических систем. [c-603fec329bf479]\n\nЭтот белок катализирует окисление сероводорода до сульфата, ограничивая накопление реакционноспособных серосодержащих соединений. [c-603fec329bf479]\n\nЭтот белок участвует в связывании белков. [c-cda2f5fe007dec] [c-d21d3dde7fb643] [c-4997d54dc60325] [c-0ad257ea7e61ae] [c-1d0b61b62d8e4b]",
+        "run_id": "0b3d0acc5537421d9f5e8ca69ac90a4f",
+        "status": "COMPLETED",
+        "tools": [
+          "protein_lookup",
+          "annotation_summary"
+        ]
+      }
+    }
+  ],
+  "time": 1796593075.873612
+}

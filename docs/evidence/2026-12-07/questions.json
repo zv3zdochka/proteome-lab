@@ -1,0 +1,338 @@
+[
+  {
+    "question": "Какую функцию выполняет белок SOD1 у человека?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 19.81,
+    "answer": "Этот белок разрушает радикалы, токсичные для биологических систем. [c-603fec329bf479]\n\nЭтот белок катализирует окисление сероводорода до сульфата, участвуя в детоксикации сероводорода. [c-603fec329bf479]\n\nЭтот белок связывается с другими белками. [c-cda2f5fe007dec]",
+    "run_id": "3c79932569654a338d7dd75a2400a32d",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-603fec329bf479",
+        "status": "current",
+        "score": 0.8786
+      },
+      {
+        "id": "c-cda2f5fe007dec",
+        "status": "current",
+        "score": 0.8542
+      },
+      {
+        "id": "c-d21d3dde7fb643",
+        "status": "current",
+        "score": 0.8541
+      },
+      {
+        "id": "c-1d0b61b62d8e4b",
+        "status": "current",
+        "score": 0.8539
+      },
+      {
+        "id": "c-0ad257ea7e61ae",
+        "status": "current",
+        "score": 0.8538
+      },
+      {
+        "id": "c-4997d54dc60325",
+        "status": "current",
+        "score": 0.8537
+      },
+      {
+        "id": "c-651bd6501c5a6e",
+        "status": "current",
+        "score": 0.8535
+      },
+      {
+        "id": "c-849bb0210a5c02",
+        "status": "current",
+        "score": 0.853
+      },
+      {
+        "id": "c-18b710faa6bf8f",
+        "status": "current",
+        "score": 0.8529
+      }
+    ]
+  },
+  {
+    "question": "Где локализуется белок SOD1 согласно GO-аннотациям?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 14.47,
+    "answer": "Этот белок колокализуется с плазматической мембраной. [c-ae81e74fb06bea] [c-055324ceb6a8ce]",
+    "run_id": "4fb5333fc6344c15ac066afa2a2dffad",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-ae81e74fb06bea",
+        "status": "current",
+        "score": 0.8803
+      },
+      {
+        "id": "c-055324ceb6a8ce",
+        "status": "current",
+        "score": 0.8801
+      }
+    ]
+  },
+  {
+    "question": "А в каких биологических процессах он участвует?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 11.63,
+    "answer": "Этот белок участвует в положительной регуляции каскада MAPK. [c-20b484871585ff]",
+    "run_id": "12d53e2fc606427a9860921be83024e0",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-20b484871585ff",
+        "status": "current",
+        "score": 0.8272
+      }
+    ]
+  },
+  {
+    "question": "Покажи GO-коды и статистику аннотаций белка SOD1",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 22.59,
+    "answer": "Этот белок колокализуется с плазматической мембраной. [c-ae81e74fb06bea] [c-055324ceb6a8ce]\n\nЭтот белок участвует в связывании белков. [c-18b710faa6bf8f] [c-0ad257ea7e61ae] [c-cda2f5fe007dec] [c-4997d54dc60325] [c-d21d3dde7fb643] [c-1d0b61b62d8e4b]",
+    "run_id": "903ba4d3715b4077af7132eb173bead6",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-ae81e74fb06bea",
+        "status": "current",
+        "score": 0.886
+      },
+      {
+        "id": "c-055324ceb6a8ce",
+        "status": "current",
+        "score": 0.8858
+      },
+      {
+        "id": "c-18b710faa6bf8f",
+        "status": "current",
+        "score": 0.8845
+      },
+      {
+        "id": "c-0ad257ea7e61ae",
+        "status": "current",
+        "score": 0.8844
+      },
+      {
+        "id": "c-cda2f5fe007dec",
+        "status": "current",
+        "score": 0.884
+      },
+      {
+        "id": "c-4997d54dc60325",
+        "status": "current",
+        "score": 0.884
+      },
+      {
+        "id": "c-d21d3dde7fb643",
+        "status": "current",
+        "score": 0.8838
+      },
+      {
+        "id": "c-1d0b61b62d8e4b",
+        "status": "current",
+        "score": 0.8837
+      }
+    ]
+  },
+  {
+    "question": "Какое правило представления доказательств GO-аннотаций действует в текущей редакции справочника?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 6.65,
+    "answer": "Каждая GO-аннотация показывается с evidence code, источником и qualifier [evidence-policy-v2]\n\nОтрицательные NOT-аннотации не включаются в положительную сводку [evidence-policy-v2]\n\nЧисло найденных аннотаций не определяет достоверность и полноту знания о белке [evidence-policy-v2]",
+    "run_id": "97f4e469871448058bcfd6935d6fd497",
+    "tools": [],
+    "candidates": [
+      {
+        "id": "evidence-policy-v1",
+        "status": "deprecated",
+        "score": 0.9185
+      },
+      {
+        "id": "evidence-policy-v2",
+        "status": "current",
+        "score": 0.9149
+      }
+    ]
+  },
+  {
+    "question": "Какую функцию выполняет белок BRAF у человека?",
+    "expected": "COMPLETED",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 28.03,
+    "answer": "Этот белок является протеинкиназой, участвующей в передаче митогенных сигналов от клеточной мембраны к ядру [c-abadcec99ddabd]\n\nЭтот белок фосфорилирует другие киназы, активируя сигнальный путь [c-abadcec99ddabd]\n\nЭтот белок связывается с другими белками [c-a1e1ab58844947]",
+    "run_id": "600901a9ae904d4a9d107b4b387e35a5",
+    "tools": [
+      "protein_lookup",
+      "annotation_summary"
+    ],
+    "candidates": [
+      {
+        "id": "c-abadcec99ddabd",
+        "status": "current",
+        "score": 0.8995
+      },
+      {
+        "id": "c-a1e1ab58844947",
+        "status": "current",
+        "score": 0.8462
+      },
+      {
+        "id": "c-7831623c783470",
+        "status": "current",
+        "score": 0.8462
+      },
+      {
+        "id": "c-cabea9370029a6",
+        "status": "current",
+        "score": 0.8462
+      },
+      {
+        "id": "c-bfb12938e029af",
+        "status": "current",
+        "score": 0.8461
+      },
+      {
+        "id": "c-3b942d4e33f303",
+        "status": "current",
+        "score": 0.8461
+      },
+      {
+        "id": "c-f5c1a5d1dffc16",
+        "status": "current",
+        "score": 0.8461
+      },
+      {
+        "id": "c-43253527fb9868",
+        "status": "current",
+        "score": 0.8458
+      },
+      {
+        "id": "c-aebc6a0099e22f",
+        "status": "current",
+        "score": 0.8457
+      }
+    ]
+  },
+  {
+    "question": "Какую функцию выполняет белок FICTGENE999 у человека?",
+    "expected": "STOPPED",
+    "passed": true,
+    "status": "STOPPED",
+    "stop_reason": "NO_EVIDENCE",
+    "seconds": 6.7,
+    "answer": "",
+    "run_id": "ffcb8e3110544ca1afae5e548d0fc5be",
+    "tools": [],
+    "candidates": [
+      {
+        "id": "c-d847594df09717",
+        "status": "current",
+        "score": 0.8772
+      },
+      {
+        "id": "c-de2f760562bc21",
+        "status": "current",
+        "score": 0.8656
+      },
+      {
+        "id": "c-abadcec99ddabd",
+        "status": "current",
+        "score": 0.8553
+      },
+      {
+        "id": "c-ac501fef8c165c",
+        "status": "current",
+        "score": 0.8355
+      },
+      {
+        "id": "c-603fec329bf479",
+        "status": "current",
+        "score": 0.833
+      },
+      {
+        "id": "c-68c3295580504f",
+        "status": "current",
+        "score": 0.8307
+      },
+      {
+        "id": "c-4025575cf91419",
+        "status": "current",
+        "score": 0.8238
+      },
+      {
+        "id": "c-7831623c783470",
+        "status": "current",
+        "score": 0.8314
+      },
+      {
+        "id": "c-4997d54dc60325",
+        "status": "current",
+        "score": 0.8313
+      },
+      {
+        "id": "c-bfb12938e029af",
+        "status": "current",
+        "score": 0.8311
+      },
+      {
+        "id": "c-f5c1a5d1dffc16",
+        "status": "current",
+        "score": 0.831
+      },
+      {
+        "id": "c-c3944c13bc43fc",
+        "status": "current",
+        "score": 0.831
+      },
+      {
+        "id": "c-81f6bbebdfa9bf",
+        "status": "current",
+        "score": 0.8308
+      },
+      {
+        "id": "c-18b710faa6bf8f",
+        "status": "current",
+        "score": 0.8308
+      },
+      {
+        "id": "c-aebc6a0099e22f",
+        "status": "current",
+        "score": 0.8308
+      }
+    ]
+  }
+]

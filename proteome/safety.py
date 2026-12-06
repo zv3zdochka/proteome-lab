@@ -87,6 +87,10 @@ def check_draft(draft, chunks, require_support=False):
             supports=claim.get("supports",[])
             if not supports or set(ids)!={s.get("id") for s in supports}:
                 raise SafetyError("GROUNDING_FAILED")
+            # Эти строки GO поддерживают только утверждение о колокализации.
+            if all("qualifier=colocalizes_with;" in allowed[i]["text"] for i in ids):
+                if not re.search(r"(?i)\bколокализ", text):
+                    raise SafetyError("GROUNDING_FAILED")
             for support in supports:
                 quote=support.get("quote","").strip()
                 original=allowed.get(support.get("id"),{}).get("text","")
