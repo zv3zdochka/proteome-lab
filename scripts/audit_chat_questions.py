@@ -3,6 +3,7 @@ import asyncio,json,os,time
 from pathlib import Path
 from proteome.engine import Engine
 from proteome.rag import RAG
+from scripts.verification_mcp import verification_mcp
 
 CASES=[
  ('Что такое Gene Ontology?',None,'COMPLETED',None),
@@ -20,8 +21,13 @@ CASES=[
 ]
 
 async def main():
- root=Path(os.getenv('DATA_DIR','runtime')); data=root/'audit-checks'/str(int(time.time()));os.environ['DATA_DIR']=str(data)
- rag=RAG(data);rag.build_index();engine=Engine(data,rag);report=[]
+ root=Path(os.getenv('DATA_DIR','runtime')); data=root/'audit-checks'/str(int(time.time()))
+ rag=RAG(data);rag.build_index()
+ async with verification_mcp(data):
+  await run_questions(root,data,rag)
+
+async def run_questions(root,data,rag):
+ engine=Engine(data,rag);report=[]
  for question,previous,status,detail in CASES:
   start=time.monotonic();r=await engine.run(question,previous_accession=previous)
   ok=r['state']['status']==status

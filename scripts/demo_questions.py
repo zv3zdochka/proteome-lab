@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from proteome.engine import Engine
 from proteome.rag import RAG
+from scripts.verification_mcp import verification_mcp
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = [
@@ -28,8 +29,11 @@ async def main():
     run_data = data / "verification" / str(int(time.time()))
     rag = RAG(run_data, client=client)
     rag.build_index()
-    # MCP-сервер читает принятые снимки из того же каталога запуска.
-    os.environ["DATA_DIR"] = str(run_data)
+    async with verification_mcp(run_data):
+        await run_questions(data, run_data, rag)
+
+
+async def run_questions(data, run_data, rag):
     engine = Engine(run_data, rag)
     report = []
     for question, previous, expected in QUESTIONS:
@@ -49,7 +53,10 @@ async def main():
         report.append(row)
         print(question, "PASS" if passed else "FAIL", state["stop_reason"], flush=True)
     (data / "questions-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    print("Passed",sum(r["passed"] for r in report),"/",len(report))
+    count = sum(r["passed"] for r in report)
+    print("Passed", count, "/", len(report))
+    if count != len(report):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
