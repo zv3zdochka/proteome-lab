@@ -45,8 +45,12 @@ async def main():
         await page.get_by_role("button",name="Новый диалог",exact=True).click()
         await page.wait_for_timeout(1000)
         await expect(page.get_by_test_id("stChatMessage")).to_have_count(0)
-        await field.fill("Расскажи о белке SOD1, его функции и GO-аннотациях")
+        question = "Расскажи о белке SOD1, его функции и GO-аннотациях"
+        await field.fill(question)
         await field.press("Enter")
+        await page.get_by_text("Ищу доказательства и выполняю проверки…", exact=True).wait_for()
+        await expect(page.get_by_test_id("stChatMessage").first).to_contain_text(question)
+        await expect(page.get_by_text("Что хотите узнать о белке?", exact=True)).to_have_count(0)
         await page.get_by_text("Завершено · все проверки пройдены",exact=True).wait_for(timeout=120000)
         await expect(page.get_by_test_id("stChatMessage")).to_have_count(2)
         await page.get_by_text(re.compile(r'^Фрагменты ответа · ')).first.click()

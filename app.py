@@ -254,8 +254,10 @@ def trace_view(run_id=None):
 
 def show_chat():
     turns = history.turns(chat_id)
+    waiting = any(t["result"]["state"]["status"] == "WAITING_HUMAN" for t in turns)
+    question = st.chat_input("Вопрос о белке человека или Gene Ontology", disabled=rag is None or waiting)
     with st.container(key="conversation"):
-        if not turns:
+        if not turns and not question:
             st.markdown(
                 f"""<div class="chat-welcome">
                 <span class="welcome-mark" aria-hidden="true">{MOLECULE_MARK}</span>
@@ -309,16 +311,17 @@ def show_chat():
                             updated = {**result, "state": h.state, "answer": ""}
                         history.save_turn(chat_id, turn["question"], updated, turn["id"])
                         st.rerun()
-    waiting = any(t["result"]["state"]["status"] == "WAITING_HUMAN" for t in turns)
-    question = st.chat_input("Вопрос о белке человека или Gene Ontology", disabled=rag is None or waiting)
-    if question:
-        previous = next((t["result"].get("accession") for t in reversed(turns) if t["result"]["state"]["status"] == "COMPLETED"), None)
-        request = {"previous_accession": previous, "top_k": top_k, "threshold": threshold, "filters": filters}
-        with st.spinner("Ищу доказательства и выполняю проверки…"):
-            result = run(engine.run(question, **request))
-        result["request"] = request
-        history.save_turn(chat_id, question, result)
-        st.rerun()
+        if question:
+            with st.chat_message("user"):
+                st.write(clean(question, block_pii=False))
+            previous = next((t["result"].get("accession") for t in reversed(turns) if t["result"]["state"]["status"] == "COMPLETED"), None)
+            request = {"previous_accession": previous, "top_k": top_k, "threshold": threshold, "filters": filters}
+            with st.chat_message("assistant", avatar=":material/hub:"):
+                with st.spinner("Ищу доказательства и выполняю проверки…"):
+                    result = run(engine.run(question, **request))
+            result["request"] = request
+            history.save_turn(chat_id, question, result)
+            st.rerun()
 
 
 def show_evidence():
