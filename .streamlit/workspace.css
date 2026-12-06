@@ -44,7 +44,13 @@ p.rail-note { font-size: .74rem; line-height: 1.5; color: var(--muted); margin: 
 .st-key-workspace-nav [data-testid="stVerticalBlock"],
 .st-key-dialog-history [data-testid="stVerticalBlock"] { gap: .15rem; }
 .st-key-workspace-nav button,
-.st-key-dialog-history button { justify-content: flex-start; text-align: left; min-height: 36px; border: 0; }
+.st-key-dialog-history button {
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+}
 .st-key-workspace-nav button p { font-size: .9rem; }
 .st-key-dialog-history button p { font-size: .8rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .st-key-dialog-history button > [data-testid="stMarkdownContainer"] { min-width: 0; }
