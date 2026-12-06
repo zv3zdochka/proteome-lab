@@ -1,17 +1,22 @@
 {
+  "date": "2026-12-06",
   "server_version": "1.17.1",
   "before": {
-    "chats": 9,
-    "turns": 12,
-    "chunks": 19,
-    "manifest": "3e1bf6a1e84f43ec69caf6dd3f4cb62405e943b35bef775f7fd5c5d3baf067d8"
+    "chats": 13,
+    "turns": 23,
+    "manifest": "24af3cc2ca28c524831b4f53d9f8c44fe11197ebc397f8d9052e2723056e0811",
+    "collection": "proteome_fe8e304cce_bd47413b_generation_5516802095d3",
+    "chunks": 79,
+    "index_reused": false
   },
   "after": {
-    "chats": 9,
-    "turns": 12,
-    "chunks": 19,
-    "manifest": "3e1bf6a1e84f43ec69caf6dd3f4cb62405e943b35bef775f7fd5c5d3baf067d8",
+    "chats": 13,
+    "turns": 23,
+    "manifest": "24af3cc2ca28c524831b4f53d9f8c44fe11197ebc397f8d9052e2723056e0811",
+    "collection": "proteome_fe8e304cce_bd47413b_generation_5516802095d3",
+    "chunks": 79,
     "index_reused": true
   },
-  "passed": true
+  "passed": true,
+  "search_after_restart": true
 }

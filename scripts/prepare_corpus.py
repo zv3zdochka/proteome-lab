@@ -5,6 +5,9 @@ from proteome.sources import get_json, quickgo, make_snapshot, write_snapshot, s
 
 root = Path(__file__).resolve().parents[1]
 uniprot_sections, go_sections = [], []
+guide_path=root/'data/documents/go-current.json'
+if guide_path.exists():
+    go_sections=[s for s in json.loads(guide_path.read_text())['sections'] if s.get('source_name')=='GO Guide']
 for accession in ("P00441", "P04637", "P01308"):
     cached = [json.loads(p.read_text()) for p in (root / "data/snapshots").glob("*.json")]
     snapshot = next((s for s in cached if s["accession"] == accession), None)
@@ -13,8 +16,8 @@ for accession in ("P00441", "P04637", "P01308"):
         snapshot = make_snapshot(entry, quickgo(accession))
     write_snapshot(root / "data/snapshots", snapshot)
     sections = snapshot_sections(snapshot)
-    uniprot_sections.append(sections[0])
-    go_sections.append(sections[1])
+    uniprot_sections.extend(s for s in sections if s['source_name']=='UniProt')
+    go_sections.extend(s for s in sections if s['source_name']=='QuickGO')
 
 policy = {"section": "Правило представления доказательств", "source_name": "Учебная редакция команды", "source_url": "local:proteome-handbook", "version": "2", "status": "current", "text": "Правило представления доказательств: каждая GO-аннотация показывается с evidence code, источником и qualifier. Отрицательные NOT-аннотации не включаются в положительную сводку. Число найденных аннотаций не определяет достоверность и полноту знания о белке.", "stable_id": "evidence-policy-v2", "supersedes": "evidence-policy-v1"}
 uniprot_sections.append(policy)

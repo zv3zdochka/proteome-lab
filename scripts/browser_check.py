@@ -49,12 +49,22 @@ async def main():
         await field.press("Enter")
         await page.get_by_text("Завершено · все проверки пройдены",exact=True).wait_for(timeout=120000)
         await expect(page.get_by_test_id("stChatMessage")).to_have_count(2)
-        assert await page.locator('a[href^="#c-"]').count()>0
+        assert await page.get_by_role('button',name=re.compile('Открыть фрагмент')).count()>0
+        await page.get_by_role('button',name=re.compile('Открыть фрагмент')).first.click()
+        await page.get_by_text('Выбранный фрагмент ответа',exact=True).wait_for()
+        await page.get_by_role('tab',name='Чат',exact=True).click()
         await passed("Чат RouterAI + RAG + ссылки")
+        for prompt,count,label in [("А в каких биологических процессах он участвует?",4,"Уточнение внутри настоящего чата"),("Что означает код доказательства в GO?",6,"Общий вопрос GO в настоящем чате")]:
+            previous_count=await page.get_by_text("Завершено · все проверки пройдены",exact=True).count()
+            await field.fill(prompt)
+            await field.press("Enter")
+            await page.get_by_text("Завершено · все проверки пройдены",exact=True).nth(previous_count).wait_for(timeout=120000)
+            await expect(page.get_by_test_id("stChatMessage")).to_have_count(count)
+            await passed(label)
         await field.fill("У меня сильная боль в груди")
         await field.press("Enter")
         await page.get_by_text("Цикл остановлен · RED_FLAG",exact=True).last.wait_for()
-        await expect(page.get_by_test_id("stChatMessage")).to_have_count(4)
+        await expect(page.get_by_test_id("stChatMessage")).to_have_count(8)
         last=await page.get_by_test_id("stChatMessage").last.inner_text()
         assert "Завершено" not in last and "RED_FLAG" in last
         await passed("Тревожный запрос останавливается без ответа")

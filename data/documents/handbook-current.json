@@ -3,6 +3,24 @@
   "version": "2",
   "sections": [
     {
+      "section": "Правило представления доказательств",
+      "source_name": "Учебная редакция команды",
+      "source_url": "local:proteome-handbook",
+      "version": "2",
+      "status": "current",
+      "text": "Правило представления доказательств: каждая GO-аннотация показывается с evidence code, источником и qualifier. Отрицательные NOT-аннотации не включаются в положительную сводку. Число найденных аннотаций не определяет достоверность и полноту знания о белке.",
+      "stable_id": "evidence-policy-v2",
+      "supersedes": "evidence-policy-v1"
+    },
+    {
+      "section": "Учебные методики MCP",
+      "source_name": "Сокращённая справка команды",
+      "source_url": "https://www.kidney.org/ckd-epi-creatinine-equation-2021",
+      "version": "1",
+      "status": "current",
+      "text": "Калькуляторы работают только с вымышленными учебными примерами. ИМТ: масса в килограммах делится на квадрат роста в метрах; категории CDC для взрослых от двадцати лет. СКФ: методика CKD-EPI Creatinine Equation, редакция 2021, единицы и коэффициенты возвращает MCP. GCS суммирует наблюдаемые компоненты. MAP и shock index демонстрируют детерминированный расчёт. Методики и ссылки доступны через list_calculators. Результаты не являются назначениями лечения."
+    },
+    {
       "version": "280",
       "snapshot_id": "a933a66a3aff7032c157",
       "accession": "P00441",
@@ -37,24 +55,6 @@
       "source_name": "UniProt",
       "source_url": "https://www.uniprot.org/uniprotkb/P01308/entry",
       "text": "INS. Insulin. Функция белка человека / human protein function: Hormone secreted by pancreatic islet beta cells, that is the principal anabolic regulator of glucose, lipid, and protein metabolism and the central controller of blood glucose homeostasis (PubMed:32291281). Acts by binding to and activating the insulin receptor INSR, a receptor tyrosine kinase, triggering INSR autophosphorylation and recruitment/phosphorylation of insulin receptor substrate proteins IRS1 and IRS2, which activate the downstream PI3K/AKT and RAS/MAPK signaling cascades (PubMed:7983060). Through the PI3K/AKT pathway, stimulates glucose uptake into skeletal muscle and adipose tissue by promoting translocation of the glucose transporter GLUT4/SLC2A4 from intracellular storage vesicles to the plasma membrane (PubMed:9235985). In liver and muscle, promotes glycogen synthesis through AKT-mediated inhibitory phosphorylation of glycogen synthase kinase-3 (GSK3), thereby activating glycogen synthase (PubMed:7763247). In the liver, suppresses hepatic glucose production by inhibiting gluconeogenesis, in part through phosphorylation and exclusion of the FOXO1 transcription factor, which downregulates the gluconeogenic enzymes PEPCK and glucose-6-phosphatase (PubMed:12754525). In adipose tissue, promotes lipogenesis and potently suppresses lipolysis, reducing the flux of free fatty acids and glycerol to the liver and thereby further restraining hepatic gluconeogenesis (PubMed:15113941)"
-    },
-    {
-      "section": "Правило представления доказательств",
-      "source_name": "Учебная редакция команды",
-      "source_url": "local:proteome-handbook",
-      "version": "2",
-      "status": "current",
-      "text": "Правило представления доказательств: каждая GO-аннотация показывается с evidence code, источником и qualifier. Отрицательные NOT-аннотации не включаются в положительную сводку. Число найденных аннотаций не определяет достоверность и полноту знания о белке.",
-      "stable_id": "evidence-policy-v2",
-      "supersedes": "evidence-policy-v1"
-    },
-    {
-      "section": "Учебные методики MCP",
-      "source_name": "Сокращённая справка команды",
-      "source_url": "https://www.kidney.org/ckd-epi-creatinine-equation-2021",
-      "version": "1",
-      "status": "current",
-      "text": "Калькуляторы работают только с вымышленными учебными примерами. ИМТ: масса в килограммах делится на квадрат роста в метрах; категории CDC для взрослых от двадцати лет. СКФ: методика CKD-EPI Creatinine Equation, редакция 2021, единицы и коэффициенты возвращает MCP. GCS суммирует наблюдаемые компоненты. MAP и shock index демонстрируют детерминированный расчёт. Методики и ссылки доступны через list_calculators. Результаты не являются назначениями лечения."
     }
   ]
 }

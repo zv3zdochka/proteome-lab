@@ -29,6 +29,9 @@ class History:
         with self.connect() as db:
             return [{**dict(r), "result": json.loads(r["result"])} for r in db.execute("SELECT * FROM turns WHERE chat_id=? ORDER BY id", (cid,))]
     def save_turn(self, cid, question, result, turn_id=None):
+        # Заблокированный ввод не сохраняется даже частично и не становится title.
+        if result.get("state",{}).get("stop_reason")=="PII_BLOCKED":
+            question="[Ввод заблокирован: персональные данные]"
         question = clean(question, block_pii=False)
         result = clean(result,max_chars=4_000_000)
         with self.connect() as db:

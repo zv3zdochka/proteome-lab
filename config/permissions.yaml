@@ -28,3 +28,6 @@ sse.list_calculators: allow
 pubmed.pubmed_search_articles: allow
 pubmed.pubmed_fetch_articles: allow
 answer.validate: allow
+
+source.snapshot: allow
+llm.verify: allow

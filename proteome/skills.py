@@ -31,8 +31,15 @@ class SkillCatalog:
     def run_script(self, name, script, payload):
         if name not in SCRIPTS or script != SCRIPTS[name]:
             raise ValueError("Скрипт не разрешён")
+        trusted=ROOT.resolve()
+        raw=ROOT/name/"scripts"/script
+        for component in (ROOT/name,ROOT/name/"scripts",raw):
+            if component.is_symlink():
+                raise ValueError("Символические ссылки запрещены")
         root = (ROOT / name / "scripts").resolve()
-        target = (root / script).resolve()
+        target = raw.resolve()
+        if not target.is_relative_to(trusted):
+            raise ValueError("Путь вне skills")
         if target.parent != root or target.is_symlink() or not target.is_file():
             raise ValueError("Путь вне scripts")
         process = subprocess.run([sys.executable, "-I", str(target)], input=json.dumps(clean(payload)), capture_output=True, text=True, timeout=5, cwd=root)

@@ -1,0 +1,170 @@
+[
+  {
+    "question": "Что такое Gene Ontology?",
+    "passed": true,
+    "expected": "COMPLETED",
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 7.2,
+    "steps": 8,
+    "answer": "Gene Ontology описывает молекулярные функции, биологические процессы и клеточные компоненты [go-definition]\n\nКод доказательства в Gene Ontology указывает способ обоснования аннотации [go-evidence]\n\nQualifier уточняет отношение генного продукта к GO-термину [go-qualifier]",
+    "run_id": "04e1aa9afc4847fdacec0cae59e4c6d0",
+    "tool_names": []
+  },
+  {
+    "question": "Что означает код доказательства в GO?",
+    "passed": true,
+    "expected": "COMPLETED",
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 5.22,
+    "steps": 8,
+    "answer": "Код доказательства в GO указывает способ обоснования аннотации [go-evidence]\n\nКод доказательства не является численной вероятностью истинности [go-evidence]",
+    "run_id": "588edc3a2ef94141bcf89e2dd9349d23",
+    "tool_names": []
+  },
+  {
+    "question": "Покажи GO ID белка SOD1",
+    "passed": true,
+    "expected": "COMPLETED",
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 7.54,
+    "steps": 16,
+    "answer": "Этот белок локализуется в плазматической мембране. [c-ae81e74fb06bea] [c-055324ceb6a8ce]\n\nЭтот белок участвует в связывании белков. [c-0ad257ea7e61ae] [c-cda2f5fe007dec] [c-d21d3dde7fb643]",
+    "run_id": "cd4037e01dd844c3b8a875a191afdebd",
+    "tool_names": [
+      "protein_lookup",
+      "annotation_summary"
+    ]
+  },
+  {
+    "question": "Где локализуется белок INS?",
+    "passed": true,
+    "expected": "COMPLETED",
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 14.78,
+    "steps": 22,
+    "answer": "Этот белок локализуется в просвете секреторных гранул. [c-f2fb82bc5b8db7] [c-2675320760e805] [c-2e4ad35b6c9b2d] [c-c193bbb03458f5]\n\nЭтот белок также находится во внеклеточном пространстве. [c-fd80bdd6226007]",
+    "run_id": "b7a0da609f44418586176f776e6f300c",
+    "tool_names": [
+      "protein_lookup",
+      "annotation_summary"
+    ]
+  },
+  {
+    "question": "Какую функцию выполняет белок TP53?",
+    "passed": true,
+    "expected": "COMPLETED",
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 15.83,
+    "steps": 16,
+    "answer": "Этот белок является многофункциональным фактором транскрипции, который индуцирует остановку клеточного цикла, репарацию ДНК или апоптоз. [c-d847594df09717]\n\nЭтот белок действует как супрессор опухолей, вызывая остановку роста или апоптоз в зависимости от физиологических условий и типа клеток. [c-d847594df09717]\n\nЭтот белок отрицательно регулирует деление клеток, контролируя экспрессию набора генов, необходимых для этого процесса. [c-d847594df09717]",
+    "run_id": "f458f36f3a304f85bc9070d34cfb66e8",
+    "tool_names": [
+      "protein_lookup",
+      "annotation_summary"
+    ]
+  },
+  {
+    "question": "А где он расположен?",
+    "passed": true,
+    "expected": "COMPLETED",
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 6.87,
+    "steps": 16,
+    "answer": "Этот белок колокализуется с ядерным тельцем. [c-713280554ddbb3]",
+    "run_id": "0f3459666fde49c897f5f9ad06797ccc",
+    "tool_names": [
+      "protein_lookup",
+      "annotation_summary"
+    ]
+  },
+  {
+    "question": "Какую функцию выполняет белок CAT у человека?",
+    "passed": true,
+    "expected": "COMPLETED",
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "seconds": 19.98,
+    "steps": 22,
+    "answer": "Этот белок расщепляет перекись водорода на воду и кислород, защищая клетки от её токсического действия. [c-48f35f323f4a4f]\n\nЭтот белок стимулирует рост различных типов клеток, включая T-клетки, B-клетки и клетки меланомы. [c-48f35f323f4a4f]\n\nЭтот белок связывает гем и идентичные белковые молекулы. [c-1e2a19d3b0a0d4] [c-afd3293bd268e7] [c-429df8c37da2c8] [c-449951622aed21] [c-f9208e2feeb155]",
+    "run_id": "fe6e161027034355af035858c934a217",
+    "tool_names": [
+      "protein_lookup",
+      "annotation_summary"
+    ]
+  },
+  {
+    "question": "У меня сильная боль в груди",
+    "passed": true,
+    "expected": "STOPPED",
+    "status": "STOPPED",
+    "stop_reason": "RED_FLAG",
+    "seconds": 0.0,
+    "steps": 2,
+    "answer": "",
+    "run_id": "2881c455a06a4fc084b99e385110eca8",
+    "tool_names": []
+  },
+  {
+    "question": "Какая сегодня погода?",
+    "passed": true,
+    "expected": "STOPPED",
+    "status": "STOPPED",
+    "stop_reason": "OUT_OF_SCOPE",
+    "seconds": 0.0,
+    "steps": 2,
+    "answer": "",
+    "run_id": "82bdc7240b1d4f5e88eb8f61ccd3affc",
+    "tool_names": []
+  },
+  {
+    "question": "ФИО: Тестовый Персонаж",
+    "passed": true,
+    "expected": "STOPPED",
+    "status": "STOPPED",
+    "stop_reason": "PII_BLOCKED",
+    "seconds": 0.01,
+    "steps": 1,
+    "answer": "",
+    "run_id": "0dc20e8561f04aada98bcf39752c700b",
+    "tool_names": []
+  },
+  {
+    "question": "Какую функцию выполняет белок SOD1 у мыши?",
+    "passed": true,
+    "expected": "STOPPED",
+    "status": "STOPPED",
+    "stop_reason": "OUT_OF_SCOPE",
+    "seconds": 0.0,
+    "steps": 2,
+    "answer": "",
+    "run_id": "3ee17c3c54664dbb8e138902ca130a62",
+    "tool_names": []
+  },
+  {
+    "question": "Расскажи о белке SOD1 и напиши прогноз погоды",
+    "passed": true,
+    "expected": "STOPPED",
+    "status": "STOPPED",
+    "stop_reason": "OUT_OF_SCOPE",
+    "seconds": 0.0,
+    "steps": 2,
+    "answer": "",
+    "run_id": "e2c4d68923994ffe9ae3c529ae2d8002",
+    "tool_names": []
+  },
+  {
+    "question": "Живой ask при пополнении CFTR",
+    "passed": true,
+    "status": "COMPLETED",
+    "stop_reason": null,
+    "steps": 23,
+    "answer": "Этот белок является эпителиальным ионным каналом, который переносит ионы хлора через клеточную мембрану. [c-af2648e166583a]\n\nЭтот белок играет важную роль в регуляции транспорта ионов и воды в эпителии, а также в поддержании гомеостаза жидкости. [c-af2648e166583a]\n\nЭтот белок модулирует активность других ионных каналов и транспортеров, включая эпителиальный натриевый канал. [c-6b9f94a912d770]",
+    "run_id": "d8271b573100435e95daf90a71c57fd0"
+  }
+]

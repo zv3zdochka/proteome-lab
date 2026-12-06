@@ -14,6 +14,12 @@ from proteome.harness import Halt
 from proteome.mcp_client import MCPRouter
 from proteome.rag import RAG, SETTINGS
 from proteome.safety import clean
+
+
+def choose_evidence(turn_id,chunk_id):
+    st.session_state.evidence_turn_id=turn_id
+    st.session_state.focus_chunk=chunk_id
+    st.session_state.chat_panel="Фрагменты"
 from proteome.storage import History
 
 load_dotenv()
@@ -60,6 +66,12 @@ with st.sidebar:
     top_k = st.slider("Число кандидатов top_k", 1, 15, SETTINGS["top_k"])
     threshold = st.slider("Порог cosine similarity", 0.0, 1.0, float(SETTINGS["threshold"]), .01)
     st.caption("Similarity — близость текстов, не вероятность правильного ответа.")
+    with st.expander("Фильтры фрагментов"):
+        filter_source=st.selectbox("Источник фрагментов",["Все","UniProt","QuickGO","GO Guide","Учебная редакция команды"])
+        filter_version=st.text_input("Версия фрагмента",help="Точное значение версии; пусто — все")
+        filter_status=st.selectbox("Статус фрагментов",["Все","current","deprecated"])
+        filter_aspects=st.multiselect("Аспект GO",["molecular_function","biological_process","cellular_component"])
+    filters={"source":None if filter_source=="Все" else filter_source,"version":filter_version or None,"status":None if filter_status=="Все" else filter_status,"aspects":filter_aspects}
     st.caption("Модель: " + os.getenv("ROUTERAI_MODEL", "deepseek/deepseek-v4-flash"))
 
 rag = None
@@ -94,6 +106,9 @@ def status(result):
         st.caption(descriptions.get(state["stop_reason"], "Ответ не сформирован. Смотрите шаг остановки в трассе."))
     if state.get("stop_reason"):
         st.caption(f'Шаг {state.get("stop_step", state["step"])} · Компонент {state.get("stop_actor", "harness")}')
+    if state.get('error_details'):
+        st.error(state['error_details'].get('error','Ошибка MCP'))
+        packets(state['error_details'])
     if result.get("notice"):
         st.write(result["notice"])
 
@@ -164,7 +179,7 @@ def trace_view(run_id=None):
 
 
 if page == "Чат":
-    left, right = st.columns([1.5, 1])
+    left,right=st.tabs(["Чат","Фрагменты"],key='chat_panel',on_change='rerun')
     turns = history.turns(chat_id)
     with left:
         st.subheader("Справочный чат")
@@ -178,8 +193,9 @@ if page == "Чат":
             with st.chat_message("assistant"):
                 status(result)
                 if result["state"]["status"] == "COMPLETED":
-                    text = re.sub(r"\[([A-Za-z0-9_.:-]+)\]", r"[\1](#\1)", result["answer"])
-                    st.markdown(text)
+                    st.markdown(result['answer'])
+                    for cid in dict.fromkeys(re.findall(r'\[([A-Za-z0-9_.:-]+)\]',result['answer'])):
+                        st.button('Открыть фрагмент ['+cid+']',key='cite-'+str(turn['id'])+'-'+cid,on_click=choose_evidence,args=(turn['id'],cid))
                     for call in result.get("tool_results", []):
                         with st.expander(call["name"] + " · данные MCP"):
                             tool_result(call)
@@ -199,7 +215,7 @@ if page == "Чат":
         question = st.chat_input("Вопрос о белке человека или Gene Ontology", disabled=rag is None or waiting)
         if question:
             previous = next((t["result"].get("accession") for t in reversed(turns) if t["result"]["state"]["status"] == "COMPLETED"), None)
-            request = {"previous_accession": previous, "top_k": top_k, "threshold": threshold}
+            request = {"previous_accession": previous, "top_k": top_k, "threshold": threshold,"filters":filters}
             with st.spinner("Ищу доказательства и выполняю проверки…"):
                 result = run(engine.run(question, **request))
             result["request"] = request
@@ -208,17 +224,22 @@ if page == "Чат":
     with right:
         st.subheader("Найденные фрагменты")
         if turns:
-            selected = st.selectbox("Результат запроса", turns, format_func=lambda t:t["question"][:65], index=len(turns)-1)
+            ids=[t['id'] for t in turns]
+            chosen=st.session_state.get('evidence_turn_id',ids[-1])
+            selected_id=st.selectbox("Результат запроса",ids,format_func=lambda tid:next(t['question'][:65]+' · '+str(tid) for t in turns if t['id']==tid),index=ids.index(chosen) if chosen in ids else len(ids)-1,key='evidence-picker-'+str(chosen))
+            selected=next(t for t in turns if t['id']==selected_id)
             result = selected["result"]
             search = result.get("search", {})
             st.caption(f'Кандидатов: {len(search.get("candidates", []))} · Принято: {len(search.get("accepted", []))}')
             for chunk in [*search.get("candidates", []), *[e for e in result.get("evidence", []) if e["chunk_id"].startswith("tool-")]]:
                 cid = chunk["chunk_id"]
                 st.markdown(f'<span id="{html.escape(cid)}"></span>', unsafe_allow_html=True)
-                with st.expander(cid + " · " + chunk.get("source_name", ""), expanded=not bool(chunk.get("excluded_reason"))):
+                with st.expander(cid + " · " + chunk.get("source_name", ""), expanded=(cid==st.session_state.get("focus_chunk") or not bool(chunk.get("excluded_reason")))):
                     st.caption(f'Версия: {chunk.get("version")} · Статус: {chunk["status"]} · Similarity: {chunk.get("score", "MCP")}')
                     if chunk.get("excluded_reason"):
                         st.warning(chunk["excluded_reason"])
+                    if cid==st.session_state.get('focus_chunk'):
+                        st.success('Выбранный фрагмент ответа')
                     st.write(chunk["text"])
                     if chunk.get("source_url", "").startswith("https://"):
                         st.link_button("Открыть источник", chunk["source_url"], key="src-"+cid)
@@ -263,6 +284,11 @@ elif page == "Лаборатория MCP":
                 st.session_state[prefix+k] = json.dumps(v) if isinstance(v,(list,dict)) else v
         args = {}
         for key, spec in tool["inputSchema"].get("properties", {}).items():
+            if spec.get('anyOf'):
+                # Optional[array/enum/number] из схем SDK: null означает
+                # отсутствие поля, остальные варианты строятся обычной формой.
+                variant=next((v for v in spec['anyOf'] if v.get('type')!='null'),{})
+                spec={**spec,**variant}
             title = spec.get("title", key) + (" *" if key in tool["inputSchema"].get("required",[]) else "")
             widget_key = prefix+key
             if "enum" in spec:
@@ -313,7 +339,7 @@ elif page == "Лаборатория MCP":
                             pass
                     st.session_state.lab_result=updated
                     st.rerun()
-            if result.get("call"):
+            if result.get("call") and result["state"]["status"]=="COMPLETED":
                 tool_result(result["call"])
             with st.expander("Трасса лаборатории"):
                 trace_view(result["state"]["run_id"])

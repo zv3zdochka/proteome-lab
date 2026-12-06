@@ -9,10 +9,398 @@
       "gene": "SOD1",
       "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
       "status": "current",
-      "section": "SOD1 Gene Ontology",
+      "section": "SOD1 Gene Ontology biological_process",
       "source_name": "QuickGO",
       "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
-      "text": "SOD1: Gene Ontology, молекулярная функция, биологические процессы, клеточная локализация.\nGO:0043410: positive regulation of MAPK cascade; aspect=biological_process; evidence=ISS; qualifier=acts_upstream_of_or_within\nGO:0005886: plasma membrane; aspect=cellular_component; evidence=IDA; qualifier=colocalizes_with\nGO:0005886: plasma membrane; aspect=cellular_component; evidence=IDA; qualifier=colocalizes_with\nGO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IBA; qualifier=enables\nGO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IEA; qualifier=enables\nGO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0005507: copper ion binding; aspect=molecular_function; evidence=IBA; qualifier=enables\nGO:0005507: copper ion binding; aspect=molecular_function; evidence=IEA; qualifier=enables\nGO:0005507: copper ion binding; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables"
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-b37e971b4a452324"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0043410: positive regulation of MAPK cascade; aspect=biological_process; evidence=ISS; qualifier=acts_upstream_of_or_within; reference=GO_REF:0000024"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology cellular_component",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "cellular_component",
+      "row_ids": [
+        "row-4508e3690379c3c1"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005886: plasma membrane; aspect=cellular_component; evidence=IDA; qualifier=colocalizes_with; reference=PMID:17077646"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology cellular_component",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "cellular_component",
+      "row_ids": [
+        "row-3cf7796e7fe415bb"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005886: plasma membrane; aspect=cellular_component; evidence=IDA; qualifier=colocalizes_with; reference=PMID:17324120"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-64013396c6051edc"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IBA; qualifier=enables; reference=GO_REF:0000033"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-6ef63196d5c73174"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IEA; qualifier=enables; reference=GO_REF:0000120"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-760d2e3632ed570f"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:12551919"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-4d30456d0953abb4"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:15544046"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-cd5a6ca6dae55a74"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:17324120"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-1c42feb9d9f003fe"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:24140062"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-9d1b60b4049c6f0c"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0004784: superoxide dismutase activity; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:24567322"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-90306ed5209bb748"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005507: copper ion binding; aspect=molecular_function; evidence=IBA; qualifier=enables; reference=GO_REF:0000033"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-978ed085c320e3ca"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005507: copper ion binding; aspect=molecular_function; evidence=IEA; qualifier=enables; reference=GO_REF:0000120"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-ca3b59eaff0fabb7"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005507: copper ion binding; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:17008312"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-bb5c9a3ba594a9a4"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:12968035"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-da97b143b7b90355"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:16369483"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-da97b143b7b90355"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:16369483"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-7f0990d1b9421083"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:16595634"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-62d796815ae31a6f"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:16790527"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-72cddb83fe943238"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:19171884"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-01fdd2e45e4e3868"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:20195357"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-e5773950f18ddd44"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:21252941"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-cdc2c532debd5fc1"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:22508683"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-ac66b675bfdfde35"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:24023695"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-92a39f438163b89d"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:24234043"
+    },
+    {
+      "version": "snapshot-a933a66a3aff7032c157",
+      "snapshot_id": "a933a66a3aff7032c157",
+      "accession": "P00441",
+      "gene": "SOD1",
+      "retrieved_at": "2026-12-03T22:02:34.063505+00:00",
+      "status": "current",
+      "section": "SOD1 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P00441",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-250fc52b8824757d"
+      ],
+      "text": "SOD1 Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:24981860"
     },
     {
       "version": "snapshot-ba2713f8f5c76abcede6",
@@ -21,10 +409,398 @@
       "gene": "TP53",
       "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
       "status": "current",
-      "section": "TP53 Gene Ontology",
+      "section": "TP53 Gene Ontology biological_process",
       "source_name": "QuickGO",
       "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
-      "text": "TP53: Gene Ontology, молекулярная функция, биологические процессы, клеточная локализация.\nGO:0008285: negative regulation of cell population proliferation; aspect=biological_process; evidence=ISS; qualifier=acts_upstream_of\nGO:0051726: regulation of cell cycle; aspect=biological_process; evidence=ISS; qualifier=acts_upstream_of\nGO:1902749: regulation of cell cycle G2/M phase transition; aspect=biological_process; evidence=IMP; qualifier=acts_upstream_of_negative_effect\nGO:0006974: DNA damage response; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within\nGO:0006983: ER overload response; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within\nGO:0042149: cellular response to glucose starvation; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within\nGO:0042771: intrinsic apoptotic signaling pathway in response to DNA damage by p53 class mediator; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within\nGO:0042771: intrinsic apoptotic signaling pathway in response to DNA damage by p53 class mediator; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within\nGO:0042981: regulation of apoptotic process; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within\nGO:0045944: positive regulation of transcription by RNA polymerase II; aspect=biological_process; evidence=IGI; qualifier=acts_upstream_of_or_within\nGO:0045944: positive regulation of transcription by RNA polymerase II; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within\nGO:1902895: positive regulation of miRNA transcription; aspect=biological_process; evidence=IMP; qualifier=acts_upstream_of_or_within\nGO:1902895: positive regulation of miRNA transcription; aspect=biological_process; evidence=IMP; qualifier=acts_upstream_of_or_within\nGO:0016604: nuclear body; aspect=cellular_component; evidence=IDA; qualifier=colocalizes_with\nGO:0000976: transcription cis-regulatory region binding; aspect=molecular_function; evidence=IEA; qualifier=enables\nGO:0000976: transcription cis-regulatory region binding; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0000976: transcription cis-regulatory region binding; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0000977: RNA polymerase II transcription regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IEA; qualifier=enables\nGO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=ISS; qualifier=enables\nGO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IBA; qualifier=enables\nGO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IEA; qualifier=enables\nGO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0000981: DNA-binding transcription factor activity, RNA polymerase II-specific; aspect=molecular_function; evidence=IBA; qualifier=enables\nGO:0000981: DNA-binding transcription factor activity, RNA polymerase II-specific; aspect=molecular_function; evidence=ISA; qualifier=enables"
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-d8f226cbc085357e"
+      ],
+      "text": "TP53 Gene Ontology: GO:0008285: negative regulation of cell population proliferation; aspect=biological_process; evidence=ISS; qualifier=acts_upstream_of; reference=PMID:30514107"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-c12b593779278e49"
+      ],
+      "text": "TP53 Gene Ontology: GO:0051726: regulation of cell cycle; aspect=biological_process; evidence=ISS; qualifier=acts_upstream_of; reference=PMID:30514107"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-08165b738351aec9"
+      ],
+      "text": "TP53 Gene Ontology: GO:1902749: regulation of cell cycle G2/M phase transition; aspect=biological_process; evidence=IMP; qualifier=acts_upstream_of_negative_effect; reference=PMID:10962037"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-26a69a9123d9ecdd"
+      ],
+      "text": "TP53 Gene Ontology: GO:0006974: DNA damage response; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within; reference=PMID:14744935"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-8ab07bb36a8ed92d"
+      ],
+      "text": "TP53 Gene Ontology: GO:0006983: ER overload response; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within; reference=PMID:14744935"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-1e945a0b62f33a42"
+      ],
+      "text": "TP53 Gene Ontology: GO:0042149: cellular response to glucose starvation; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within; reference=PMID:14744935"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-14ca76c98056d962"
+      ],
+      "text": "TP53 Gene Ontology: GO:0042771: intrinsic apoptotic signaling pathway in response to DNA damage by p53 class mediator; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within; reference=PMID:14654789"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-bb76a6bc8f984f37"
+      ],
+      "text": "TP53 Gene Ontology: GO:0042771: intrinsic apoptotic signaling pathway in response to DNA damage by p53 class mediator; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within; reference=PMID:14744935"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-58e5d864764c541b"
+      ],
+      "text": "TP53 Gene Ontology: GO:0042981: regulation of apoptotic process; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within; reference=PMID:14744935"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-9e04cd74d639193a"
+      ],
+      "text": "TP53 Gene Ontology: GO:0045944: positive regulation of transcription by RNA polymerase II; aspect=biological_process; evidence=IGI; qualifier=acts_upstream_of_or_within; reference=PMID:16061649"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-9de4c99ba426d2de"
+      ],
+      "text": "TP53 Gene Ontology: GO:0045944: positive regulation of transcription by RNA polymerase II; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of_or_within; reference=PMID:17599062"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-e2a63465b18309e7"
+      ],
+      "text": "TP53 Gene Ontology: GO:1902895: positive regulation of miRNA transcription; aspect=biological_process; evidence=IMP; qualifier=acts_upstream_of_or_within; reference=PMID:30089260"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-e2a63465b18309e7"
+      ],
+      "text": "TP53 Gene Ontology: GO:1902895: positive regulation of miRNA transcription; aspect=biological_process; evidence=IMP; qualifier=acts_upstream_of_or_within; reference=PMID:30089260"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology cellular_component",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "cellular_component",
+      "row_ids": [
+        "row-d6c43d76ef9df420"
+      ],
+      "text": "TP53 Gene Ontology: GO:0016604: nuclear body; aspect=cellular_component; evidence=IDA; qualifier=colocalizes_with; reference=PMID:10360174"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-71fcd4b78efc3d7e"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000976: transcription cis-regulatory region binding; aspect=molecular_function; evidence=IEA; qualifier=enables; reference=GO_REF:0000002"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-a85e6f175e688828"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000976: transcription cis-regulatory region binding; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:15710329"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-b96f2f0ce7b04783"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000976: transcription cis-regulatory region binding; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:17996705"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-db7802e382ef5b72"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000977: RNA polymerase II transcription regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IEA; qualifier=enables; reference=GO_REF:0000107"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-2f4ceaaaad0e7082"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=ISS; qualifier=enables; reference=GO_REF:0000024"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-b67c9bce39501ce0"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IBA; qualifier=enables; reference=GO_REF:0000033"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-8b7b5f668df56716"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IEA; qualifier=enables; reference=GO_REF:0000107"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-1bc72b47f9102454"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:22578566"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-4eca4c81362e34ee"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000978: RNA polymerase II cis-regulatory region sequence-specific DNA binding; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:24289924"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-17b74c927cf696e6"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000981: DNA-binding transcription factor activity, RNA polymerase II-specific; aspect=molecular_function; evidence=IBA; qualifier=enables; reference=GO_REF:0000033"
+    },
+    {
+      "version": "snapshot-ba2713f8f5c76abcede6",
+      "snapshot_id": "ba2713f8f5c76abcede6",
+      "accession": "P04637",
+      "gene": "TP53",
+      "retrieved_at": "2026-12-03T22:05:11.654735+00:00",
+      "status": "current",
+      "section": "TP53 Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P04637",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-b0a2cecc2d970c85"
+      ],
+      "text": "TP53 Gene Ontology: GO:0000981: DNA-binding transcription factor activity, RNA polymerase II-specific; aspect=molecular_function; evidence=ISA; qualifier=enables; reference=GO_REF:0000113"
     },
     {
       "version": "snapshot-337f83dc03b8f61cbde7",
@@ -33,10 +809,428 @@
       "gene": "INS",
       "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
       "status": "current",
-      "section": "INS Gene Ontology",
+      "section": "INS Gene Ontology biological_process",
       "source_name": "QuickGO",
       "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
-      "text": "INS: Gene Ontology, молекулярная функция, биологические процессы, клеточная локализация.\nGO:0010629: negative regulation of gene expression; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of\nGO:0010629: negative regulation of gene expression; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of\nGO:0002020: protease binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IBA; qualifier=enables\nGO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IDA; qualifier=enables\nGO:0005159: insulin-like growth factor receptor binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005179: hormone activity; aspect=molecular_function; evidence=IEA; qualifier=enables\nGO:0005179: hormone activity; aspect=molecular_function; evidence=IBA; qualifier=enables\nGO:0005179: hormone activity; aspect=molecular_function; evidence=NAS; qualifier=enables\nGO:0005179: hormone activity; aspect=molecular_function; evidence=IMP; qualifier=enables\nGO:0005179: hormone activity; aspect=molecular_function; evidence=IC; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables\nGO:0042802: identical protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables"
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-9a781fb19f480d60"
+      ],
+      "text": "INS Gene Ontology: GO:0010629: negative regulation of gene expression; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of; reference=PMID:31501273"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology biological_process",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "biological_process",
+      "row_ids": [
+        "row-9a781fb19f480d60"
+      ],
+      "text": "INS Gene Ontology: GO:0010629: negative regulation of gene expression; aspect=biological_process; evidence=IDA; qualifier=acts_upstream_of; reference=PMID:31501273"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-692e5823a4d008e9"
+      ],
+      "text": "INS Gene Ontology: GO:0002020: protease binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:20082125"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-ebe61132478bc36d"
+      ],
+      "text": "INS Gene Ontology: GO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IBA; qualifier=enables; reference=GO_REF:0000033"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-831fb7a0aaae357e"
+      ],
+      "text": "INS Gene Ontology: GO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:7556975"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-368e9a1ae7a7a9a4"
+      ],
+      "text": "INS Gene Ontology: GO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:8452530"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-981fb905c988d909"
+      ],
+      "text": "INS Gene Ontology: GO:0005158: insulin receptor binding; aspect=molecular_function; evidence=IDA; qualifier=enables; reference=PMID:9667398"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-9d3ff11a9a7c0e63"
+      ],
+      "text": "INS Gene Ontology: GO:0005159: insulin-like growth factor receptor binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:8452530"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-291009049d6df1a2"
+      ],
+      "text": "INS Gene Ontology: GO:0005179: hormone activity; aspect=molecular_function; evidence=IEA; qualifier=enables; reference=GO_REF:0000002"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-1edfa2f546c0f955"
+      ],
+      "text": "INS Gene Ontology: GO:0005179: hormone activity; aspect=molecular_function; evidence=IBA; qualifier=enables; reference=GO_REF:0000033"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-e4dafe4d1be48499"
+      ],
+      "text": "INS Gene Ontology: GO:0005179: hormone activity; aspect=molecular_function; evidence=NAS; qualifier=enables; reference=PMID:14986111"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-edbdcd167b5fd686"
+      ],
+      "text": "INS Gene Ontology: GO:0005179: hormone activity; aspect=molecular_function; evidence=IMP; qualifier=enables; reference=PMID:381941"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-73a357a20a24dbcc"
+      ],
+      "text": "INS Gene Ontology: GO:0005179: hormone activity; aspect=molecular_function; evidence=IC; qualifier=enables; reference=PMID:9667398"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-8331a107407942b2"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:17051221"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-cba762bcb7db72b6"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:23302862"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-61fb98a29130aaf2"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:29512653"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-4bce0a4e0cc471c5"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:32296183"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-4bce0a4e0cc471c5"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:32296183"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-4bce0a4e0cc471c5"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:32296183"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-4bce0a4e0cc471c5"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:32296183"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-4bce0a4e0cc471c5"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:32296183"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-b62a807b500f6241"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:9388210"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-b62a807b500f6241"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:9388210"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-b8c911fa26c35ced"
+      ],
+      "text": "INS Gene Ontology: GO:0005515: protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:9773776"
+    },
+    {
+      "version": "snapshot-337f83dc03b8f61cbde7",
+      "snapshot_id": "337f83dc03b8f61cbde7",
+      "accession": "P01308",
+      "gene": "INS",
+      "retrieved_at": "2026-12-03T22:05:13.444941+00:00",
+      "status": "current",
+      "section": "INS Gene Ontology molecular_function",
+      "source_name": "QuickGO",
+      "source_url": "https://www.ebi.ac.uk/QuickGO/annotations?geneProductId=UniProtKB:P01308",
+      "aspect": "molecular_function",
+      "row_ids": [
+        "row-1733046ef839bc47"
+      ],
+      "text": "INS Gene Ontology: GO:0042802: identical protein binding; aspect=molecular_function; evidence=IPI; qualifier=enables; reference=PMID:17472440"
+    },
+    {
+      "stable_id": "go-definition",
+      "section": "Терминология Gene Ontology",
+      "source_name": "GO Guide",
+      "source_url": "https://geneontology.org/docs/ontology-documentation/",
+      "version": "Учебное сокращение 2026-12-06",
+      "retrieved_at": "2026-12-06",
+      "status": "current",
+      "text": "Gene Ontology — онтология, которая описывает молекулярные функции, биологические процессы и клеточные компоненты. Она связывает генные продукты с определёнными терминами."
+    },
+    {
+      "stable_id": "go-evidence",
+      "section": "Терминология Gene Ontology",
+      "source_name": "GO Guide",
+      "source_url": "https://geneontology.org/docs/guide-go-evidence-codes/",
+      "version": "Учебное сокращение 2026-12-06",
+      "retrieved_at": "2026-12-06",
+      "status": "current",
+      "text": "Код доказательства в Gene Ontology указывает, каким способом обоснована аннотация: экспериментом, вычислительным анализом либо другим типом свидетельства. Код не является численной вероятностью истинности."
+    },
+    {
+      "stable_id": "go-qualifier",
+      "section": "Терминология Gene Ontology",
+      "source_name": "GO Guide",
+      "source_url": "https://geneontology.org/docs/guide-go-evidence-codes/",
+      "version": "Учебное сокращение 2026-12-06",
+      "retrieved_at": "2026-12-06",
+      "status": "current",
+      "text": "Qualifier уточняет отношение генного продукта к GO-термину. Отрицательная аннотация с NOT не является положительным утверждением функции или локализации."
     }
   ]
 }

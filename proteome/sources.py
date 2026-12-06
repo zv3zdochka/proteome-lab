@@ -42,17 +42,21 @@ def get_json(url, params=None):
 def uniprot(query):
     if not re.fullmatch(r"[A-Za-z0-9 _-]{1,80}", query):
         raise ValueError("Некорректный запрос UniProt")
-    target = f'gene_exact:"{query}" OR protein_name:"{query}"'
+    target = f'gene_exact:"{query}"'
     if re.fullmatch(r"[A-Z0-9]{6,10}", query) and any(c.isdigit() for c in query):
         target += f' OR accession:"{query}"'
     data = get_json("https://rest.uniprot.org/uniprotkb/search", {"query": f'organism_id:9606 AND reviewed:true AND ({target})', "size": 5})
+    if not data.get('results'):
+        data=get_json("https://rest.uniprot.org/uniprotkb/search",{'query':f'organism_id:9606 AND reviewed:true AND protein_name:"{query}"','size':5})
     return data.get("results", [])
 
 
-def quickgo(accession):
+def quickgo(accession, aspects=None):
     if not re.fullmatch(r"[A-Z0-9]{6,10}", accession):
         raise ValueError("Некорректный accession")
-    data = get_json("https://www.ebi.ac.uk/QuickGO/services/annotation/search", {"geneProductId": "UniProtKB:" + accession, "limit": 25})
+    params={"geneProductId":"UniProtKB:"+accession,"limit":100}
+    if aspects:params["aspect"]=",".join(aspects)
+    data=get_json("https://www.ebi.ac.uk/QuickGO/services/annotation/search",params)
     rows = []
     for row in data.get("results", []):
         qualifiers = re.split(r"[|,]", row.get("qualifier", ""))
@@ -65,7 +69,7 @@ def quickgo(accession):
         names = {t["id"]: t["name"] for t in terms.get("results", [])}
         for row in rows:
             row["goName"] = names.get(row["goId"], row["goId"])
-    return {"annotations": rows, "total_hits": data.get("numberOfHits"), "page_info": data.get("pageInfo"), "truncated": data.get("numberOfHits", 0) > 25, "filters": {"geneProductId": "UniProtKB:" + accession, "limit": 25, "exclude_qualifier": "NOT"}}
+    return {"annotations": rows, "total_hits": data.get("numberOfHits"), "page_info": data.get("pageInfo"), "truncated": data.get("numberOfHits", 0) > 100, "filters": {"geneProductId": "UniProtKB:" + accession, "aspects":aspects or [], "limit": 100, "exclude_qualifier": "NOT"}}
 
 
 def make_snapshot(entry, go):
@@ -92,9 +96,16 @@ def write_snapshot(directory, snapshot):
     return sid
 
 
+def annotation_id(row):
+    return 'row-'+hashlib.sha256(json.dumps(row,sort_keys=True).encode()).hexdigest()[:16]
+
+
 def snapshot_sections(s):
-    common = {"version": str(s["source_version"]), "snapshot_id": s["snapshot_id"], "accession": s["accession"], "gene": s["gene"], "retrieved_at": s["retrieved_at"], "status": "current"}
-    return [
-        {**common, "section": s["gene"] + " функция", "source_name": "UniProt", "source_url": s["source_url"], "text": f'{s["gene"]}. {s["name"]}. Функция белка человека / human protein function: {s["function"]}'},
-        {**common, "version": "snapshot-" + s["snapshot_id"], "section": s["gene"] + " Gene Ontology", "source_name": "QuickGO", "source_url": s["go_source_url"], "text": f'{s["gene"]}: Gene Ontology, молекулярная функция, биологические процессы, клеточная локализация.\n' + "\n".join(f'{r["goId"]}: {r["goName"]}; aspect={r["goAspect"]}; evidence={r["goEvidence"]}; qualifier={r["qualifier"]}' for r in s["annotations"])}
-    ]
+    common={'version':str(s['source_version']),'snapshot_id':s['snapshot_id'],'accession':s['accession'],'gene':s['gene'],'retrieved_at':s['retrieved_at'],'status':'current'}
+    result=[]
+    if s.get('function'):
+        result.append({**common,'section':s['gene']+' функция','source_name':'UniProt','source_url':s['source_url'],'text':f"{s['gene']}. {s['name']}. Функция белка человека / human protein function: {s['function']}"})
+    for row in s.get('annotations',[]):
+        rid=annotation_id(row)
+        result.append({**common,'version':'snapshot-'+s['snapshot_id'],'section':s['gene']+' Gene Ontology '+str(row['goAspect']),'source_name':'QuickGO','source_url':s['go_source_url'],'aspect':row['goAspect'],'row_ids':[rid],'text':f"{s['gene']} Gene Ontology: {row['goId']}: {row['goName']}; aspect={row['goAspect']}; evidence={row['goEvidence']}; qualifier={row['qualifier']}; reference={row['reference']}"})
+    return result

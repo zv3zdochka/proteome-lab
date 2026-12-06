@@ -4,6 +4,7 @@ import inspect
 import json
 import time
 import uuid
+import contextvars
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import yaml
 from jsonschema import Draft202012Validator
 from proteome.safety import clean, SafetyError
 from proteome.mcp_client import strict_schema
+from proteome.operation import Operation,CURRENT
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,6 +32,8 @@ class Harness:
         self.trace_path.parent.mkdir(exist_ok=True)
         self.artifacts = self.trace_path.with_suffix(".artifacts")
         self.artifacts.mkdir(exist_ok=True)
+        self.started=time.monotonic()
+        self.previous_seconds=self.state['active_seconds']
 
     def register(self, name, schema, function, actor="harness", kind="internal"):
         self.registry[name] = (strict_schema(schema), function, actor, kind)
@@ -61,6 +65,7 @@ class Harness:
         self.save()
 
     async def call(self, name, args):
+        self.state['active_seconds']=self.previous_seconds+time.monotonic()-self.started
         if self.state["status"] != "RUNNING":
             raise Halt(self.state["stop_reason"])
         if name not in self.registry:
@@ -91,6 +96,8 @@ class Harness:
         if self.state["approval"] == key:
             self.state["approval"] = None
         start = time.monotonic()
+        operation=Operation(start+max(.01,120-self.state['active_seconds']))
+        token=CURRENT.set(operation)
         if kind in {"tool", "llm"}:
             self.state["tools" if kind == "tool" else "llm"] += 1
         try:
@@ -103,7 +110,8 @@ class Harness:
                 else:
                     executor = ThreadPoolExecutor(max_workers=1)
                     try:
-                        result = await asyncio.get_running_loop().run_in_executor(executor, fn, safe_args)
+                        ctx=contextvars.copy_context()
+                        result = await asyncio.get_running_loop().run_in_executor(executor, ctx.run,fn,safe_args)
                     finally:
                         executor.shutdown(wait=False, cancel_futures=True)
             result = clean(result)
@@ -111,15 +119,20 @@ class Harness:
             self.state["active_seconds"] += time.monotonic() - start
             self.stop(str(e), actor, name)
         except TimeoutError:
+            operation.cancel()
             self.state["active_seconds"] += time.monotonic() - start
             self.stop("EXTERNAL_TIMEOUT", actor, name)
-        except ValueError:
+        except ValueError as error:
             self.state["active_seconds"] += time.monotonic() - start
+            if getattr(error,'details',None):
+                self.state['error_details']=clean(error.details)
             self.stop("INVALID_ARGUMENTS", actor, name)
         except Exception:
             self.state["active_seconds"] += time.monotonic() - start
             # Не записываем сырой exception: он может содержать URL с секретом/PII.
             self.stop("TOOL_ERROR", actor, name)
+        finally:
+            CURRENT.reset(token)
         duration = time.monotonic() - start
         self.state["active_seconds"] += duration
         if self.state["active_seconds"] > 120:

@@ -29,3 +29,18 @@ Task 6: in progress — 30 tests pass inside Docker; 7/7 real questions pass; fi
 Final: restart audit reproduced upstream Qdrant 1.17.0 WAL replay defect (#8455). Preserved volume in runtime/qdrant-before-patch.tgz; upgraded server to 1.17.1 (same SDK), added readiness dependency. Original data retained, no volume reset. Reference: https://github.com/qdrant/qdrant/releases/tag/v1.17.1
 
 Task 6: complete — 30/30 Docker tests; 7/7 live questions; 6/6 API/model/protocol checks; 10/10 Chromium scenarios. Qdrant patched to 1.17.1; restart retained 9 chats, 12 turns, 19 chunks and identical manifest, index reused. Secret scan passed.
+
+## Исправления по повторному аудиту, 2026-12-06
+Авторизация: пользователь попросил устранить все несоответствия и проверить сам чат.
+- PII_BLOCKED: исходный вопрос не записывается в SQLite или заголовок; поля PII скрываются целиком.
+- source.snapshot журналируется, ask возобновляет неизменные аргументы.
+- Общая терминология GO и служебное ID не считаются геном; добавлен справочный корпус GO.
+- Аспект управляет поиском и MCP; только row_ids принятых фрагментов допускаются в таблицы/сводку.
+- claims требуют точной цитаты supports, затем независимого LLM verify. Числа/коды остаются в MCP-карточках.
+- Действующие и устаревшие кандидаты ищутся раздельно.
+- Индексация создаёт staging generation; активирует атомарный manifest после checkpoint; активный снимок задан явно.
+- MCP ошибки сохраняют очищенный текст и фактические пакеты.
+- Цитаты выбирают исходный запрос и фрагмент; добавлены мобильные вкладки и фильтры.
+- Повторная проверка нашла настройки reuse и A→B→A; оба случая покрыты регрессиями.
+
+Повторная приёмка: 45 Docker-тестов, 44 + 1 skipped на хосте, 7/7 обязательных вопросов, 13/13 расширенных живых сценариев, 6/6 API/модель/протокол, 12/12 Chromium. Артефакты и ограничения обновлены в TEST_REPORT.

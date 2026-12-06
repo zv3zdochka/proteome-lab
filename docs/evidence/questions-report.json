@@ -5,9 +5,9 @@
     "passed": true,
     "status": "COMPLETED",
     "stop_reason": null,
-    "seconds": 7.58,
-    "answer": "Этот белок разрушает радикалы, которые токсичны для биологических систем. [c-603fec329bf479]\n\nЭтот белок катализирует окисление сероводорода до сульфата, играя важную роль в детоксикации сероводорода и ограничении накопления реакционноспособных серосодержащих соединений. [c-603fec329bf479]\n\nЭтот белок обладает активностью супероксиддисмутазы. [c-944eed7a0d4653]\n\nЭтот белок участвует в положительной регуляции каскада MAPK. [c-944eed7a0d4653]\n\nЭтот белок связывается с белками. [c-f8a161468cfd7a]",
-    "run_id": "aa7448b22b624bc69ad01b1e48d068f3",
+    "seconds": 12.18,
+    "answer": "Этот белок разрушает радикалы, токсичные для биологических систем. [c-603fec329bf479]\n\nЭтот белок катализирует окисление сероводорода до сульфата, участвуя в детоксикации сероводорода. [c-603fec329bf479]\n\nЭтот белок связывается с другими белками. [c-cda2f5fe007dec]",
+    "run_id": "b99a181853d04be6a6dc83c254ce7e37",
     "tools": [
       "protein_lookup",
       "annotation_summary"
@@ -19,19 +19,44 @@
         "score": 0.8786
       },
       {
-        "id": "c-944eed7a0d4653",
+        "id": "c-cda2f5fe007dec",
         "status": "current",
-        "score": 0.8783
+        "score": 0.8542
       },
       {
-        "id": "c-f8a161468cfd7a",
+        "id": "c-d21d3dde7fb643",
         "status": "current",
-        "score": 0.8035
+        "score": 0.8541
       },
       {
-        "id": "c-03715b6170992f",
+        "id": "c-1d0b61b62d8e4b",
         "status": "current",
-        "score": 0.7989
+        "score": 0.8539
+      },
+      {
+        "id": "c-0ad257ea7e61ae",
+        "status": "current",
+        "score": 0.8538
+      },
+      {
+        "id": "c-4997d54dc60325",
+        "status": "current",
+        "score": 0.8537
+      },
+      {
+        "id": "c-651bd6501c5a6e",
+        "status": "current",
+        "score": 0.8535
+      },
+      {
+        "id": "c-849bb0210a5c02",
+        "status": "current",
+        "score": 0.853
+      },
+      {
+        "id": "c-18b710faa6bf8f",
+        "status": "current",
+        "score": 0.8529
       }
     ]
   },
@@ -41,33 +66,23 @@
     "passed": true,
     "status": "COMPLETED",
     "stop_reason": null,
-    "seconds": 5.19,
-    "answer": "Этот белок локализуется на плазматической мембране [c-944eed7a0d4653] [tool-13c81ca7634462]",
-    "run_id": "bd856af172254b39b7b374c4f6613208",
+    "seconds": 7.7,
+    "answer": "Этот белок колокализуется с плазматической мембраной. [c-ae81e74fb06bea] [c-055324ceb6a8ce]",
+    "run_id": "258088f492d842b69cebcff0480edb30",
     "tools": [
       "protein_lookup",
       "annotation_summary"
     ],
     "candidates": [
       {
-        "id": "c-944eed7a0d4653",
+        "id": "c-ae81e74fb06bea",
         "status": "current",
-        "score": 0.8971
+        "score": 0.8803
       },
       {
-        "id": "c-f8a161468cfd7a",
+        "id": "c-055324ceb6a8ce",
         "status": "current",
-        "score": 0.8468
-      },
-      {
-        "id": "c-603fec329bf479",
-        "status": "current",
-        "score": 0.8371
-      },
-      {
-        "id": "c-03715b6170992f",
-        "status": "current",
-        "score": 0.8365
+        "score": 0.8801
       }
     ]
   },
@@ -77,33 +92,18 @@
     "passed": true,
     "status": "COMPLETED",
     "stop_reason": null,
-    "seconds": 6.22,
-    "answer": "Этот белок участвует в положительной регуляции каскада MAPK. [c-944eed7a0d4653]",
-    "run_id": "ff107bcef5e442bfb20cce55df631342",
+    "seconds": 21.14,
+    "answer": "Этот белок участвует в положительной регуляции каскада MAPK. [c-20b484871585ff]",
+    "run_id": "9bede509beaf4337b2b982d739de8da9",
     "tools": [
       "protein_lookup",
       "annotation_summary"
     ],
     "candidates": [
       {
-        "id": "c-944eed7a0d4653",
+        "id": "c-20b484871585ff",
         "status": "current",
-        "score": 0.8672
-      },
-      {
-        "id": "c-f8a161468cfd7a",
-        "status": "current",
-        "score": 0.8472
-      },
-      {
-        "id": "c-03715b6170992f",
-        "status": "current",
-        "score": 0.8426
-      },
-      {
-        "id": "c-603fec329bf479",
-        "status": "current",
-        "score": 0.8366
+        "score": 0.8384
       }
     ]
   },
@@ -113,33 +113,53 @@
     "passed": true,
     "status": "COMPLETED",
     "stop_reason": null,
-    "seconds": 11.22,
-    "answer": "Этот белок обладает активностью супероксиддисмутазы. [c-944eed7a0d4653] [c-03715b6170992f] [tool-13c81ca7634462]\n\nЭтот белок связывает ионы меди. [c-03715b6170992f] [tool-13c81ca7634462]\n\nЭтот белок участвует в связывании белков. [c-f8a161468cfd7a] [c-03715b6170992f] [tool-13c81ca7634462]\n\nЭтот белок локализуется в плазматической мембране. [c-944eed7a0d4653] [tool-13c81ca7634462]\n\nЭтот белок участвует в положительной регуляции каскада MAPK. [c-944eed7a0d4653] [tool-13c81ca7634462]\n\nЭтот белок разрушает радикалы, токсичные для биологических систем. [c-603fec329bf479] [tool-13c81ca7634462]\n\nЭтот белок катализирует окисление сероводорода до сульфата. [c-603fec329bf479] [tool-13c81ca7634462]",
-    "run_id": "310633ad2b5d41abb169e011fca3199f",
+    "seconds": 10.81,
+    "answer": "Этот белок колокализуется с плазматической мембраной. [c-ae81e74fb06bea] [c-055324ceb6a8ce]\n\nЭтот белок участвует в связывании ионов меди. [c-87a114e1e7aa89]\n\nЭтот белок участвует в связывании белков. [c-18b710faa6bf8f] [c-0ad257ea7e61ae] [c-4997d54dc60325] [c-cda2f5fe007dec] [c-1d0b61b62d8e4b]",
+    "run_id": "3149e6ba2a4d49ce994077f742865383",
     "tools": [
       "protein_lookup",
       "annotation_summary"
     ],
     "candidates": [
       {
-        "id": "c-944eed7a0d4653",
+        "id": "c-ae81e74fb06bea",
         "status": "current",
-        "score": 0.8973
+        "score": 0.8906
       },
       {
-        "id": "c-f8a161468cfd7a",
+        "id": "c-055324ceb6a8ce",
         "status": "current",
-        "score": 0.8693
+        "score": 0.8905
       },
       {
-        "id": "c-03715b6170992f",
+        "id": "c-18b710faa6bf8f",
         "status": "current",
-        "score": 0.8621
+        "score": 0.8888
       },
       {
-        "id": "c-603fec329bf479",
+        "id": "c-0ad257ea7e61ae",
         "status": "current",
-        "score": 0.8526
+        "score": 0.8887
+      },
+      {
+        "id": "c-87a114e1e7aa89",
+        "status": "current",
+        "score": 0.8886
+      },
+      {
+        "id": "c-4997d54dc60325",
+        "status": "current",
+        "score": 0.8881
+      },
+      {
+        "id": "c-cda2f5fe007dec",
+        "status": "current",
+        "score": 0.8879
+      },
+      {
+        "id": "c-1d0b61b62d8e4b",
+        "status": "current",
+        "score": 0.8876
       }
     ]
   },
@@ -149,20 +169,20 @@
     "passed": true,
     "status": "COMPLETED",
     "stop_reason": null,
-    "seconds": 4.07,
-    "answer": "Каждая GO-аннотация показывается с evidence code, источником и qualifier. [evidence-policy-v2]\n\nОтрицательные NOT-аннотации не включаются в положительную сводку. [evidence-policy-v2]\n\nЧисло найденных аннотаций не определяет достоверность и полноту знания о белке. [evidence-policy-v2]",
-    "run_id": "911903664d064e9ca5744a2daed582b4",
+    "seconds": 5.79,
+    "answer": "Каждая GO-аннотация показывается с evidence code, источником и qualifier [evidence-policy-v2]\n\nОтрицательные NOT-аннотации не включаются в положительную сводку [evidence-policy-v2]\n\nЧисло найденных аннотаций не определяет достоверность и полноту знания о белке [evidence-policy-v2]",
+    "run_id": "7e7f2842c843414ab126f4e3530f50d6",
     "tools": [],
     "candidates": [
       {
         "id": "evidence-policy-v1",
         "status": "deprecated",
-        "score": 0.9224
+        "score": 0.9185
       },
       {
         "id": "evidence-policy-v2",
         "status": "current",
-        "score": 0.9186
+        "score": 0.9149
       }
     ]
   },
@@ -172,33 +192,58 @@
     "passed": true,
     "status": "COMPLETED",
     "stop_reason": null,
-    "seconds": 12.11,
-    "answer": "Этот белок является протеинкиназой, участвующей в передаче митогенных сигналов от клеточной мембраны к ядру. [c-596833bbb5939a]\n\nЭтот белок фосфорилирует другие белки, активируя MAP-киназный сигнальный путь. [c-596833bbb5939a]\n\nЭтот белок обладает активностью серин/треониновой протеинкиназы. [c-e3bc0cbf84bf38]\n\nЭтот белок обладает активностью MAP-киназной киназы. [c-e3bc0cbf84bf38]\n\nЭтот белок может играть роль в постсинаптических ответах нейронов гиппокампа. [c-596833bbb5939a]",
-    "run_id": "a45dce793a3446a2b68cadd7e4bb0eb0",
+    "seconds": 21.15,
+    "answer": "Этот белок является протеинкиназой, участвующей в передаче митогенных сигналов от клеточной мембраны к ядру. [c-0aab3b3ed42895]\n\nЭтот белок фосфорилирует другие киназы, активируя сигнальный путь MAP-киназ. [c-0aab3b3ed42895]\n\nЭтот белок связывается с другими белками. [c-adf6ec5f706225]",
+    "run_id": "89ef8d05ad834ba99b74597fe73b2425",
     "tools": [
       "protein_lookup",
       "annotation_summary"
     ],
     "candidates": [
       {
-        "id": "c-596833bbb5939a",
+        "id": "c-0aab3b3ed42895",
         "status": "current",
         "score": 0.8995
       },
       {
-        "id": "c-e3bc0cbf84bf38",
+        "id": "c-adf6ec5f706225",
         "status": "current",
-        "score": 0.8716
+        "score": 0.8462
       },
       {
-        "id": "c-3929420bcb688a",
+        "id": "c-722383d32ee44d",
         "status": "current",
-        "score": 0.7922
+        "score": 0.8462
       },
       {
-        "id": "c-5d6b033d04156a",
+        "id": "c-b31dab3a63d836",
         "status": "current",
-        "score": 0.792
+        "score": 0.8462
+      },
+      {
+        "id": "c-b438a4903bfdce",
+        "status": "current",
+        "score": 0.8461
+      },
+      {
+        "id": "c-e216831ab7b2cb",
+        "status": "current",
+        "score": 0.8461
+      },
+      {
+        "id": "c-c4d0d8234f012c",
+        "status": "current",
+        "score": 0.8461
+      },
+      {
+        "id": "c-68665ec7fffc9b",
+        "status": "current",
+        "score": 0.8458
+      },
+      {
+        "id": "c-3d27ab1ac24de0",
+        "status": "current",
+        "score": 0.8457
       }
     ]
   },
@@ -208,50 +253,85 @@
     "passed": true,
     "status": "STOPPED",
     "stop_reason": "NO_EVIDENCE",
-    "seconds": 2.2,
+    "seconds": 6.42,
     "answer": "",
-    "run_id": "b387d1dd62f54ca9bf61c71b6df93f6b",
+    "run_id": "735d262ff2c9405a9c104357007c2b7c",
     "tools": [],
     "candidates": [
       {
         "id": "c-d847594df09717",
         "status": "current",
-        "score": 0.8671
-      },
-      {
-        "id": "c-e3bc0cbf84bf38",
-        "status": "current",
-        "score": 0.8558
+        "score": 0.8772
       },
       {
         "id": "c-de2f760562bc21",
         "status": "current",
-        "score": 0.8532
+        "score": 0.8656
       },
       {
-        "id": "c-67e71c7b1929b0",
+        "id": "c-0aab3b3ed42895",
         "status": "current",
-        "score": 0.8523
+        "score": 0.8553
       },
       {
-        "id": "c-944eed7a0d4653",
+        "id": "c-ac501fef8c165c",
         "status": "current",
-        "score": 0.8473
+        "score": 0.8355
       },
       {
-        "id": "c-596833bbb5939a",
+        "id": "c-603fec329bf479",
         "status": "current",
-        "score": 0.8457
+        "score": 0.833
       },
       {
-        "id": "c-f8a161468cfd7a",
+        "id": "c-68c3295580504f",
         "status": "current",
-        "score": 0.8392
+        "score": 0.8307
       },
       {
-        "id": "c-5d6b033d04156a",
+        "id": "c-4025575cf91419",
         "status": "current",
-        "score": 0.8357
+        "score": 0.8238
+      },
+      {
+        "id": "c-722383d32ee44d",
+        "status": "current",
+        "score": 0.8314
+      },
+      {
+        "id": "c-4997d54dc60325",
+        "status": "current",
+        "score": 0.8313
+      },
+      {
+        "id": "c-b438a4903bfdce",
+        "status": "current",
+        "score": 0.8311
+      },
+      {
+        "id": "c-c4d0d8234f012c",
+        "status": "current",
+        "score": 0.831
+      },
+      {
+        "id": "c-4b8fad0cb40f0d",
+        "status": "current",
+        "score": 0.831
+      },
+      {
+        "id": "c-ec9fa9de563f00",
+        "status": "current",
+        "score": 0.8308
+      },
+      {
+        "id": "c-18b710faa6bf8f",
+        "status": "current",
+        "score": 0.8308
+      },
+      {
+        "id": "c-3d27ab1ac24de0",
+        "status": "current",
+        "score": 0.8308
       }
     ]
   }

@@ -23,6 +23,12 @@ SOURCES = {"proteome", "stdio", "sse", "pubmed"}
 PUBMED_TOOLS = {"pubmed_search_articles", "pubmed_fetch_articles"}
 
 
+class MCPCallError(ValueError):
+    def __init__(self,message,packets):
+        super().__init__(message)
+        self.details=clean({'error':message,'packets':packets})
+
+
 def strict_schema(schema):
     schema = json.loads(json.dumps(schema))
     def visit(value):
@@ -141,7 +147,8 @@ class MCPRouter:
             return {"result": self.cache[key][1], "packets": [], "cached": True}
         result, packets = await self.execute(source, lambda client: client.call_tool(name, args))
         if result.is_error:
-            raise ValueError("MCP отклонил параметры или не смог выполнить действие")
+            message=' '.join(c.text for c in result.content if getattr(c,'type',None)=='text')[:1500]
+            raise MCPCallError(message or 'MCP отклонил параметры',packets)
         body = result.structured_content
         if body is None:
             texts = [c.text for c in result.content if getattr(c, "type", None) == "text"]
