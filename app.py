@@ -220,7 +220,22 @@ def trace_view(run_id=None):
         return
     path = paths[0] if run_id else st.selectbox("Запуск", paths, format_func=lambda p:p.stem)
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    st.dataframe([{k:r.get(k) for k in ("step", "actor", "tool", "permission", "duration", "stop_reason")} for r in rows], hide_index=True)
+    columns = {
+        "step": "Шаг",
+        "actor": "Компонент",
+        "tool": "Действие",
+        "permission": "Разрешение",
+        "duration": st.column_config.NumberColumn("Время, с", format="%.3f"),
+        "stop_reason": "Причина остановки",
+    }
+    st.dataframe(
+        [{key: row.get(key) for key in columns} for row in rows],
+        hide_index=True, column_config=columns,
+    )
+    st.markdown(
+        '<p class="trace-scroll-note">Таблицу можно прокручивать по горизонтали.</p>',
+        unsafe_allow_html=True,
+    )
     with st.expander("Подробные аргументы и результаты"):
         st.json(rows)
     st.download_button("Скачать JSONL", path.read_text(), file_name=path.name, mime="application/x-ndjson", key="dl-"+path.stem)
@@ -443,36 +458,41 @@ elif page == "Лаборатория MCP":
 
 
 elif page == "База знаний" and rag:
-    with st.expander("Состояние индекса", icon=":material/database:"):
-        st.json(rag.manifest())
-    st.subheader("Документы")
-    for doc in rag.documents():
-        with st.expander(doc["document_id"] + " · версия " + doc["version"]):
-            st.json(doc)
-    with st.expander("Все фрагменты"):
-        st.json(rag.chunks())
-    if st.button("Перестроить индекс · требуется подтверждение"):
-        h = engine.harness()
-        try:
-            run(h.call("rag.build_index", {}))
-        except Halt:
-            pass
-        st.session_state.index_state = h.state
-    if "index_state" in st.session_state:
-        h = engine.harness(st.session_state.index_state)
-        status({"state":h.state})
-        if h.state["status"] == "WAITING_HUMAN":
-            decision = confirmation(h, "index")
-            if decision:
-                try:
-                    with st.spinner("Перестроение индекса…"):
-                        run(h.call("rag.build_index", {}))
-                    h.complete()
-                except Halt:
-                    pass
-            if decision is not None:
-                st.session_state.index_state = h.state
-                st.rerun()
+    with st.container(border=True, key="library-docs"):
+        st.subheader("Документы")
+        titles = {"go-guide": "Справочник Gene Ontology", "handbook": "Справочник по белкам"}
+        for doc in rag.documents():
+            title = titles.get(doc["document_id"], doc["document_id"])
+            with st.expander(f'{title} · версия {doc["version"]}', icon=":material/description:"):
+                st.json(doc)
+        with st.expander("Все фрагменты", icon=":material/article:"):
+            st.json(rag.chunks())
+    with st.container(border=True, key="library-index"):
+        st.subheader("Поисковый индекс")
+        with st.expander("Состояние индекса", icon=":material/database:"):
+            st.json(rag.manifest())
+        if st.button("Перестроить индекс · требуется подтверждение"):
+            h = engine.harness()
+            try:
+                run(h.call("rag.build_index", {}))
+            except Halt:
+                pass
+            st.session_state.index_state = h.state
+        if "index_state" in st.session_state:
+            h = engine.harness(st.session_state.index_state)
+            status({"state":h.state})
+            if h.state["status"] == "WAITING_HUMAN":
+                decision = confirmation(h, "index")
+                if decision:
+                    try:
+                        with st.spinner("Перестроение индекса…"):
+                            run(h.call("rag.build_index", {}))
+                        h.complete()
+                    except Halt:
+                        pass
+                if decision is not None:
+                    st.session_state.index_state = h.state
+                    st.rerun()
 
 elif page == "Трасса":
     trace_view()

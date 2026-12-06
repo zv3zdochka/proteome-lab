@@ -21,6 +21,9 @@
 [data-testid="stSidebarUserContent"] { padding: 1.1rem 1rem 1.25rem; }
 [data-testid="stSidebarUserContent"] > [data-testid="stVerticalBlock"] { gap: .75rem; }
 [data-testid="stMainBlockContainer"] { max-width: 1152px; padding: 1.75rem 3.25rem 3rem; }
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
+    container: workspace / inline-size;
+}
 
 .workspace-brand { display: flex; align-items: center; gap: .7rem; margin: .25rem 0 .45rem; }
 .brand-mark, .welcome-mark {
@@ -37,6 +40,7 @@
 .rail-label { border-top: 1px solid var(--border); padding-top: .9rem; font-size: .75rem; font-weight: 650; color: var(--muted); }
 p.rail-note { font-size: .74rem; line-height: 1.5; color: var(--muted); margin: .1rem 0 0; }
 
+.st-key-workspace-nav,
 .st-key-workspace-nav [data-testid="stVerticalBlock"],
 .st-key-dialog-history [data-testid="stVerticalBlock"] { gap: .15rem; }
 .st-key-workspace-nav button,
@@ -85,6 +89,10 @@ button[kind="primary"]:hover { background: var(--green-dark); border-color: var(
     color: #fff;
     border-radius: 11px;
 }
+.st-key-conversation [data-testid="stChatMessageAvatarCustom"] [data-testid="stIconMaterial"] { color: #fff; }
+.st-key-conversation [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stMarkdownContainer"] {
+    margin-bottom: 0;
+}
 .st-key-conversation [data-testid="stChatMessageContent"] > [data-testid="stVerticalBlock"] { gap: .55rem; }
 .st-key-conversation [class*="st-key-reply-status-"] [data-testid="stAlertContainer"] {
     background: transparent;
@@ -113,10 +121,12 @@ button[kind="primary"]:hover { background: var(--green-dark); border-color: var(
 [data-testid="stExpander"] details { border-color: var(--border); border-radius: 10px; background: var(--surface); }
 [data-testid="stExpander"] summary { padding-top: .55rem; padding-bottom: .55rem; }
 [data-testid="stExpander"] summary p { font-size: .88rem; font-weight: 550; }
-[data-testid="stCaptionContainer"] p { color: var(--muted); }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--muted); opacity: 1; }
 [data-testid="stVerticalBlockBorderWrapper"], [data-testid="stDataFrame"] { min-width: 0; }
 .st-key-lab-form, .st-key-lab-result { background: var(--surface); }
-.st-key-lab-form h2, .st-key-lab-result h2 { font-size: 1.05rem; padding: 0 0 .25rem; }
+.st-key-lab-form h3, .st-key-lab-result h3,
+.st-key-library-docs h3, .st-key-library-index h3 { font-size: 1.17rem; padding: 0 0 .25rem; letter-spacing: -.025em; }
+.trace-scroll-note { display: none; }
 .st-key-lab-result [data-testid="stMetricValue"] { color: var(--green-dark); }
 
 @media (max-width: 768px) {
@@ -127,8 +137,6 @@ button[kind="primary"]:hover { background: var(--green-dark); border-color: var(
     .st-key-conversation [data-testid="stChatMessage"] { gap: .5rem; }
     .st-key-conversation [data-testid^="stChatMessageAvatar"] { width: 28px; height: 28px; }
     .st-key-conversation [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { max-width: 91%; }
-    [data-testid="stHorizontalBlock"]:has(.st-key-lab-form) { flex-direction: column; }
-    [data-testid="stHorizontalBlock"]:has(.st-key-lab-form) > [data-testid="stColumn"] { width: 100%; }
 }
 
 [data-testid="stSidebarHeader"] { padding: .5rem .85rem 0; min-height: 34px; }
@@ -149,6 +157,12 @@ button[kind="primary"]:hover { background: var(--green-dark); border-color: var(
 .st-key-conversation [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p { margin-bottom: 0; }
 
 @media (min-width: 769px) and (max-width: 1090px) {
-    [data-testid="stSidebar"][aria-expanded="true"] { width: 240px !important; }
+    [data-testid="stSidebar"][data-collapsed="false"] { width: 238px !important; }
     [data-testid="stMainBlockContainer"] { padding-right: 1.8rem; padding-left: 1.8rem; }
+}
+
+@container workspace (max-width: 690px) {
+    [data-testid="stHorizontalBlock"]:has(.st-key-lab-form) { flex-direction: column; }
+    [data-testid="stHorizontalBlock"]:has(.st-key-lab-form) > [data-testid="stColumn"] { width: 100%; }
+    .trace-scroll-note { display: block; font-size: .75rem; color: var(--muted); margin: 0; }
 }
