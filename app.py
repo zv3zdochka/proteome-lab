@@ -20,6 +20,15 @@ ROOT = Path(__file__).parent
 DATA = Path(os.getenv("DATA_DIR", ROOT / "runtime"))
 DATA.mkdir(parents=True, exist_ok=True)
 
+SUPERSCRIPT_DIGITS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+MOLECULE_MARK = (
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" '
+    'aria-hidden="true"><path d="m9 21 6-7m3-2 5-4m-5 7 6 6"/>'
+    '<circle cx="7" cy="24" r="3"/><circle cx="16" cy="13" r="4"/>'
+    '<circle cx="25" cy="6" r="3"/><circle cx="25" cy="23" r="3"/></svg>'
+)
+
 PAGES = {
     "Чат": ("chat", "chat_bubble", "Справочник по белкам человека"),
     "Фрагменты": ("evidence", "article", "Источники и совпадения для выбранного запроса"),
@@ -71,7 +80,7 @@ page_id, page_icon, page_description = PAGES[page]
 chat_id = st.session_state.chat_id
 with st.sidebar:
     st.markdown(
-        '<div class="workspace-brand"><span class="brand-mark" aria-hidden="true">✳</span>'
+        f'<div class="workspace-brand"><span class="brand-mark" aria-hidden="true">{MOLECULE_MARK}</span>'
         '<div><strong>Proteome Lab</strong><small>UniProt · Gene Ontology</small></div></div>',
         unsafe_allow_html=True,
     )
@@ -246,8 +255,8 @@ def show_chat():
     with st.container(key="conversation"):
         if not turns:
             st.markdown(
-                """<div class="chat-welcome">
-                <span class="welcome-mark" aria-hidden="true">✳</span>
+                f"""<div class="chat-welcome">
+                <span class="welcome-mark" aria-hidden="true">{MOLECULE_MARK}</span>
                 <h2>Что хотите узнать о белке?</h2>
                 <p>Спросите о функции, локализации или аннотациях Gene Ontology.
                 Ответ будет связан с найденными источниками.</p>
@@ -266,7 +275,7 @@ def show_chat():
                     citation_pattern = r"\[([A-Za-z0-9_.:-]+)\]"
                     citations = list(dict.fromkeys(re.findall(citation_pattern, answer)))
                     citation_numbers = {cid: i for i, cid in enumerate(citations, 1)}
-                    numbered_answer = re.sub(citation_pattern, lambda match: f"〔{citation_numbers[match[1]]}〕", answer)
+                    numbered_answer = re.sub(citation_pattern, lambda match: str(citation_numbers[match[1]]).translate(SUPERSCRIPT_DIGITS), answer)
                     st.markdown(numbered_answer)
                     if citations:
                         with st.expander(f"Фрагменты ответа · {len(citations)}", icon=":material/article:"):
@@ -276,9 +285,12 @@ def show_chat():
                                     type="tertiary", icon=":material/arrow_outward:",
                                     on_click=choose_evidence, args=(turn["id"], cid),
                                 )
-                    for call in result.get("tool_results", []):
-                        with st.expander(call["name"] + " · данные MCP", icon=":material/science:"):
-                            tool_result(call)
+                    calls = result.get("tool_results", [])
+                    if calls:
+                        with st.expander(f"Данные MCP · {len(calls)}", icon=":material/science:"):
+                            for call in calls:
+                                st.markdown(f"**{call['name']}**")
+                                tool_result(call)
                     with st.container(key=f"reply-status-{turn['id']}"):
                         status(result)
                 else:
