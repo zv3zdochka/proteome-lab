@@ -20,6 +20,10 @@ from proteome.safety import clean
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {"proteome", "stdio", "sse", "pubmed"}
+SSE_ENDPOINTS = {
+    "sse": ("CLINICAL_SSE_URL", "http://127.0.0.1:8000/sse"),
+    "proteome": ("PROTEOME_SSE_URL", "http://127.0.0.1:8001/sse"),
+}
 PUBMED_TOOLS = {"pubmed_search_articles", "pubmed_fetch_articles"}
 
 
@@ -81,12 +85,12 @@ class MCPRouter:
     async def transport(self, source):
         if source not in SOURCES:
             raise ValueError("Неизвестный MCP-источник")
-        if source in {"stdio", "proteome"}:
-            module = "proteome.clinical_server" if source == "stdio" else "proteome.bio_server"
-            async with stdio_client(StdioServerParameters(command=sys.executable, args=["-m", module], cwd=ROOT, env=dict(os.environ))) as streams:
+        if source == "stdio":
+            async with stdio_client(StdioServerParameters(command=sys.executable, args=["-m", "proteome.clinical_server"], cwd=ROOT, env=dict(os.environ))) as streams:
                 yield streams
-        elif source == "sse":
-            async with sse_client(os.getenv("CLINICAL_SSE_URL", "http://127.0.0.1:8000/sse"), timeout=2, sse_read_timeout=7) as streams:
+        elif source in SSE_ENDPOINTS:
+            env_var, default_url = SSE_ENDPOINTS[source]
+            async with sse_client(os.getenv(env_var, default_url), timeout=2, sse_read_timeout=7) as streams:
                 yield streams
         else:
             async with httpx2.AsyncClient(timeout=httpx2.Timeout(10, connect=5), verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)) as http:
@@ -98,7 +102,7 @@ class MCPRouter:
             raise ValueError("Неизвестный MCP-источник")
         packets = []
         async with asyncio.timeout(12 if source == "pubmed" else 8):
-            for attempt in range(3 if source == "sse" else 1):
+            for attempt in range(3 if source in SSE_ENDPOINTS else 1):
                 connected = False
                 try:
                     @asynccontextmanager
@@ -109,7 +113,7 @@ class MCPRouter:
                             connected = True
                             return await operation(client), packets
                 except Exception:
-                    if connected or source != "sse" or attempt == 2:
+                    if connected or source not in SSE_ENDPOINTS or attempt == 2:
                         raise
                     await asyncio.sleep(.25 * 2**attempt)
 

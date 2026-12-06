@@ -1,4 +1,5 @@
-"""Предметный MCP, ровно два инструмента. stdout занят протоколом."""
+"""Предметный SSE-сервер MCP с двумя инструментами."""
+import argparse
 import hashlib
 import json
 import logging
@@ -12,6 +13,9 @@ from proteome.sources import annotation_id
 
 from mcp.server.mcpserver import MCPServer
 from pydantic import Field
+from starlette.responses import PlainTextResponse
+from starlette.routing import Route
+import uvicorn
 from proteome.safety import clean
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +74,16 @@ def annotation_summary(snapshot_id: SnapshotID, accession: Accession, aspects: l
     return {"snapshot_id": snapshot_id, "accession": accession, "source_version": data["source_version"], "source_url": data["go_source_url"], "selected_row_ids":[annotation_id(r) for r in rows], "selection_aspects":aspects, "selection_scope":"retrieved fragments" if row_ids is not None else "stored snapshot", "row_count": len(rows), "unique_go_ids": len({r["goId"] for r in rows}), "by_aspect": dict(Counter(r["goAspect"] for r in rows)), "by_evidence": dict(Counter(r["goEvidence"] for r in rows)), "filters": data["filters"], "truncated": data["truncated"], "total_hits_before_filter": data["total_hits"], "page_info": data["page_info"], "note": "Статистика полученной выборки. Количество не означает полноту или достоверность."}
 
 
+async def health(_request):
+    return PlainTextResponse("ok")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Proteome MCP")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8001)
+    args = parser.parse_args()
     logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
-    server.run()
+    app = server.sse_app(host=args.host)
+    app.routes.append(Route("/health", health))
+    uvicorn.run(app, host=args.host, port=args.port)

@@ -55,6 +55,8 @@ if "chat_id" not in st.session_state:
 
 
 def navigate(page):
+    if page == "Лаборатория MCP":
+        st.session_state.pop("lab_catalog", None)
     st.session_state.workspace_page = page
 
 
@@ -364,33 +366,43 @@ elif page == "Фрагменты":
     show_evidence()
 
 elif page == "Лаборатория MCP":
-    labels = {"stdio": "Локальный stdio", "sse": "Локальный SSE :8000", "pubmed": "Внешний PubMed", "proteome": "Proteome · два инструмента"}
-    source = st.selectbox("Источник MCP", list(labels), format_func=labels.get)
-    if st.button("Загрузить инструменты") or st.session_state.get("lab_source") != source:
-        st.session_state.pop("lab_result", None)
-        h = engine.harness()
-        try:
-            with st.spinner("MCP initialize и tools/list…"):
-                tools = run(engine.register_tools(h, source))
-            h.complete()
-            st.session_state.lab_tools = tools
-        except Halt:
-            st.error("Источник недоступен: " + str(h.state["stop_reason"]))
-            st.session_state.lab_tools = []
-        st.session_state.lab_source = source
-    tools = st.session_state.get("lab_tools", [])
+    labels = {"sse": "Калькуляторы · SSE", "proteome": "Proteome · SSE", "pubmed": "PubMed"}
+    if "lab_catalog" not in st.session_state:
+        async def load_catalog(source):
+            h = engine.harness()
+            try:
+                tools = await engine.register_tools(h, source)
+                h.complete()
+                return [{**tool, "source": source} for tool in tools], None
+            except Halt:
+                return [], h.state["stop_reason"]
+
+        async def load_catalogs():
+            return await asyncio.gather(*(load_catalog(source) for source in labels))
+
+        with st.spinner("Подключаю инструменты MCP…"):
+            st.session_state.lab_catalog = run(load_catalogs())
+
+    tools = {}
+    for source, (catalog, error) in zip(labels, st.session_state.lab_catalog):
+        if error:
+            st.warning(f"{labels[source]}: {error}. Откройте лабораторию снова для повторной попытки.")
+        tools.update({(source, tool["name"]): tool for tool in catalog})
+
     if tools:
         form_column, result_column = st.columns([1, 1], gap="medium")
         with form_column, st.container(border=True, key="lab-form"):
             st.subheader("Параметры вызова")
-            if source in {"stdio", "sse"}:
+            def tool_label(key):
+                title = tools[key]["title"]
+                name = key[1]
+                display = f"{title} · {name}" if title != name else name
+                return f"{display} · {labels[key[0]]}"
+
+            source, name = st.selectbox("Найти инструмент · русское / латинское название", list(tools), format_func=tool_label)
+            tool = tools[source, name]
+            if source == "sse":
                 st.caption("Используйте вымышленные учебные данные.")
-                from proteome.calculators import METHODS
-                specialty = st.selectbox("Раздел методик", ["Все разделы"] + sorted({METHODS[t["name"]][1] for t in tools if t["name"] in METHODS}))
-                if specialty != "Все разделы":
-                    tools = [t for t in tools if t["name"] in METHODS and METHODS[t["name"]][1] == specialty]
-            name = st.selectbox("Найти инструмент · русское / латинское название", [t["name"] for t in tools], format_func=lambda n:next(t["title"]+" · "+n for t in tools if t["name"]==n))
-            tool = next(t for t in tools if t["name"] == name)
             st.caption(tool["description"])
             with st.expander("JSON Schema"):
                 st.json(tool["inputSchema"])
@@ -440,8 +452,8 @@ elif page == "Лаборатория MCP":
                     st.session_state.lab_result = {"state":h.state,"action":{"source":source,"name":name,"args":clean(args,block_pii=False)}}
         with result_column, st.container(border=True, key="lab-result"):
             st.subheader("Результат")
-            if "lab_result" in st.session_state:
-                result = st.session_state.lab_result
+            result = st.session_state.get("lab_result")
+            if result and (result["action"]["source"], result["action"]["name"]) == (source, name):
                 status(result)
                 if result["state"]["status"]=="WAITING_HUMAN":
                     h=engine.harness(result["state"])
@@ -481,6 +493,7 @@ elif page == "База знаний" and rag:
             st.json(rag.chunks())
     with st.container(border=True, key="library-index"):
         st.subheader("Поисковый индекс")
+        st.caption("Обычный поиск использует готовый индекс. Ручная пересборка нужна для обслуживания и демонстрации подтверждения.")
         with st.expander("Состояние индекса", icon=":material/database:"):
             st.json(rag.manifest())
         if st.button("Перестроить индекс · требуется подтверждение"):

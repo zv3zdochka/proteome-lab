@@ -8,6 +8,7 @@ services:
       ROUTERAI_MODEL: ${ROUTERAI_MODEL:-deepseek/deepseek-v4-flash}
       PUBMED_MCP_URL: ${PUBMED_MCP_URL:-https://pubmed.caseyjhand.com/mcp}
       QDRANT_URL: http://qdrant:6333
+      PROTEOME_SSE_URL: http://proteome-mcp-sse:8001/sse
       CLINICAL_SSE_URL: http://clinical-mcp-sse:8000/sse
     ports: ["127.0.0.1:8501:8501"]
     volumes: ["app-data:/data"]
@@ -16,6 +17,21 @@ services:
         condition: service_healthy
       clinical-mcp-sse:
         condition: service_healthy
+      proteome-mcp-sse:
+        condition: service_healthy
+  proteome-mcp-sse:
+    image: proteome-lab:local
+    pull_policy: never
+    command: ["python", "-m", "proteome.bio_server", "--host", "0.0.0.0"]
+    environment:
+      DATA_DIR: /data
+    volumes: ["app-data:/data:ro"]
+    ports: ["127.0.0.1:8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health',timeout=2)"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
   clinical-mcp-sse:
     image: proteome-lab:local
     pull_policy: never

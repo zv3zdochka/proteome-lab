@@ -2,7 +2,7 @@
 
 ## Компоненты
 
-Compose запускает `web` (Streamlit, harness, агенты, локальный encoder), `qdrant` и `clinical-mcp-sse`. Два stdio-сервера запускаются дочерними процессами хоста внутри `web`: клинический и предметный. Внешний PubMed подключается через Streamable HTTP. Самостоятельного REST API у приложения нет.
+Compose запускает `web` (Streamlit, harness, агенты, локальный encoder), `qdrant`, `clinical-mcp-sse` и `proteome-mcp-sse`. Лаборатория объединяет инструменты обоих SSE-серверов и PubMed. Для практической №2 клинический stdio доступен отдельно через Cursor и тесты. Предметный SSE читает принятые снимки из общего тома в режиме только чтения. Внешний PubMed подключается через Streamable HTTP. Самостоятельного REST API у приложения нет.
 
 ```mermaid
 flowchart TD
@@ -15,7 +15,7 @@ flowchart TD
   S --> I[Хук / снимок / фрагменты / индекс]
   I --> R
   H --> M[MCP clients]
-  M --> B[Proteome stdio: 2 tools]
+  M --> B[Proteome SSE: 2 tools]
   M --> C[Clinical stdio / SSE]
   M --> P[Внешний PubMed]
   H --> SK[Skills и scripts]

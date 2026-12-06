@@ -1,9 +1,6 @@
 {
   "mcpServers": {
-    "proteome": {
-      "command": "docker",
-      "args": ["compose", "exec", "-T", "web", "python", "-m", "proteome.bio_server"]
-    },
+    "proteome": {"url": "http://127.0.0.1:8001/sse"},
     "clinical-stdio": {
       "command": "docker",
       "args": ["compose", "exec", "-T", "web", "python", "-m", "proteome.clinical_server"]
