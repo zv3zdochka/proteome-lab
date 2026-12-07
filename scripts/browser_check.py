@@ -126,7 +126,7 @@ async def main():
         await page.get_by_role("button",name="Отклонить",exact=True).click()
         await page.get_by_text("Цикл остановлен · PERMISSION_DENIED",exact=True).wait_for()
         await passed("Отказ человека")
-        await page.get_by_test_id("stSidebar").get_by_text("Трасса",exact=True).click()
+        await page.get_by_test_id("stSidebar").get_by_text("Шаги выполнения",exact=True).click()
         await page.get_by_role("button",name="Скачать JSONL",exact=True).wait_for()
         await passed("Просмотр и скачивание трассы")
         await page.reload()

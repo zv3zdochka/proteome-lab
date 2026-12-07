@@ -34,7 +34,7 @@ PAGES = {
     "Фрагменты": ("evidence", "article", "Источники и совпадения для выбранного запроса"),
     "Лаборатория MCP": ("lab", "science", "Инструменты, учебные примеры и обмен сообщениями"),
     "База знаний": ("library", "layers", "Документы, версии и состояние индекса"),
-    "Трасса": ("trace", "account_tree", "Шаги выполнения, решения и причины остановки"),
+    "Шаги выполнения": ("trace", "account_tree", "Действия, решения и причины остановки"),
 }
 
 st.set_page_config(page_title="Proteome Lab", page_icon="🧬", layout="wide")
@@ -162,7 +162,7 @@ def status(result):
     else:
         st.error("Цикл остановлен · " + str(state["stop_reason"]))
         descriptions = {"INVALID_ARGUMENTS":"Проверьте обязательные параметры, единицы и допустимые диапазоны в схеме инструмента.", "MODEL_KEY_MISSING":"Укажите ROUTERAI_API_KEY в .env и пересоздайте web.", "NO_EVIDENCE":"Нет в базе: недостаточно подтверждённых фрагментов.", "RED_FLAG":"Запрос содержит тревожный признак. Справочный цикл остановлен.", "OUT_OF_SCOPE":"Запрос выходит за границы учебного справочника.", "EXTERNAL_TIMEOUT":"Источник не ответил в установленное время.", "TOOL_ERROR":"Инструмент или внешний сервис недоступен. Подробности подключения — в локальных логах.", "CITATION_FAILED":"Черновик не прошёл проверку ссылок и не показан.", "VALUE_PROVENANCE_FAILED":"Черновик содержит число или код вне проверенного результата MCP и не показан."}
-        st.caption(descriptions.get(state["stop_reason"], "Ответ не сформирован. Смотрите шаг остановки в трассе."))
+        st.caption(descriptions.get(state["stop_reason"], "Ответ не сформирован. Смотрите причину в разделе «Шаги выполнения»."))
     if state.get("stop_reason"):
         st.caption(f'Шаг {state.get("stop_step", state["step"])} · Компонент {state.get("stop_actor", "harness")}')
     if state.get('error_details'):
@@ -227,7 +227,7 @@ def trace_view(run_id=None):
     if run_id:
         paths = [p for p in paths if p.stem == run_id]
     if not paths:
-        st.caption("Трасс пока нет")
+        st.caption("Запусков пока нет")
         return
     path = paths[0] if run_id else st.selectbox("Запуск", paths, format_func=lambda p:p.stem)
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
@@ -478,7 +478,7 @@ elif page == "Лаборатория MCP":
                         st.rerun()
                 if result.get("call") and result["state"]["status"]=="COMPLETED":
                     tool_result(result["call"])
-                with st.expander("Трасса лаборатории"):
+                with st.expander("Шаги выполнения вызова"):
                     trace_view(result["state"]["run_id"])
             else:
                 st.caption("Выберите инструмент и выполните вызов. Здесь появятся результат и пакеты MCP.")
@@ -522,5 +522,5 @@ elif page == "База знаний" and rag:
                     st.session_state.index_state = h.state
                     st.rerun()
 
-elif page == "Трасса":
+elif page == "Шаги выполнения":
     trace_view()
